@@ -36,6 +36,10 @@ phase that needs it**, completely, before acting:
 5. **Honest validation.** Print a check mark only for something you actually executed and observed.
    If a check fails or could not run, say so.
 6. Do not commit, push or open pull requests; version control is the user's decision.
+7. **Resolved means the impact is gone.** A finding is resolved only when you tried to produce its
+   `Impact` against the refactored code and could not. Code that moved to another layer, a guard on
+   one route while another route has the same effect, or a problem you list as residual risk are
+   not resolutions: either fix the cause or report the finding as remaining.
 
 ---
 
@@ -75,7 +79,7 @@ Goal: produce an evidence-based audit report. Read `references/anti-patterns-cat
 5. Group repeated occurrences of the same root cause into one finding that lists all locations.
 6. Sort findings **CRITICAL -> HIGH -> MEDIUM -> LOW**.
 7. Print the report in the exact format of the template, with the summary counts and total.
-8. **STOP.** Finish with this line and nothing after it:
+8. **STOP.** Finish the report with this line, as the template shows, and write nothing more:
 
    `Phase 2 complete. Proceed with refactoring (Phase 3)? [y/n]`
 
@@ -94,7 +98,8 @@ Runs only after an explicit yes. Read `references/mvc-guidelines.md` and
 1. Copy the whole project to a scratch directory outside the project tree (for example under the
    system temp directory) to keep a runnable copy of the **original** code.
 2. Install dependencies if they are missing, using the project's own package manager.
-3. **Check the port first.** List listeners (for example `ss -ltnp`). If the app's port is already
+3. **Check the port first.** List listeners with the platform's tool (for example `ss -ltnp` on
+   Linux, `lsof -iTCP -sTCP:LISTEN` on macOS, `netstat -ano` on Windows). If the app's port is already
    taken, an unrelated service would answer your requests and every check would be meaningless (or
    hit the wrong system). In that case run the validation on a free port: through the app's
    environment variable if it has one, otherwise by changing the port in the scratch copy only.
@@ -117,8 +122,11 @@ proceed.
 
 Apply the transformations in the order given in the playbook ("Execution order"). Keep the original
 entry-point path and run command working. Prefer the standard library and packages already in the
-dependency manifest; add a dependency only when unavoidable and update the manifest. Update the
-project README run instructions if anything changed (new environment variables, new layout).
+dependency manifest; add a dependency only when unavoidable and update the manifest. Every package
+the code imports directly must be declared in the manifest, also when another package already pulls
+it in. Update the project README run instructions if anything changed (new environment variables,
+new layout), and describe only steps that really work (do not tell the user to create a file that
+nothing loads).
 
 ### 3.4 Validate
 
@@ -126,16 +134,38 @@ project README run instructions if anything changed (new environment variables, 
    Confirm it starts without errors in its output and that the responder is your process.
 2. Replay the same requests as the baseline. Compare status codes and top-level keys. Every
    difference must be either fixed or listed under **Behavior changes** with the reason.
-3. Re-scan the refactored code with the catalog signals. Report the remaining occurrences honestly;
-   "zero anti-patterns remaining" may only be printed if the re-scan really found none.
-4. Verify the structure checklist: MVC directories, config module without hardcoded secrets,
+3. **Impact re-test, one finding at a time.** For every finding of the audit, turn its `Impact`
+   sentence into a concrete check and run it against the refactored app: requests for anything
+   observable at runtime (as an anonymous caller, as the least-privileged account you can create
+   yourself, and with invalid credentials), a search of the code for structural findings. Try the
+   routes, fields and symbols the finding names **and** every other way to reach the same effect:
+   another route or verb over the same data, another field of the same record, a per-record read
+   of data whose listing you guarded, an account you registered yourself, a credential issued
+   before the account was deleted, disabled or changed. A finding whose impact you can still
+   produce is not resolved: fix it and re-test, or list it under Remaining with what is still
+   possible.
+4. **Hostile-input probe.** For every input of every route (body field, query parameter, path
+   parameter) send, one at a time: a wrong type, a boolean, `null`, an empty string, an empty
+   list and object, zero, a negative number, an integer beyond 64 bits, non-finite numbers
+   (`NaN`, `Infinity`, `1e400` written raw in the JSON body), a string far longer than the column
+   that stores it, text that is not valid Unicode, and a reference to a record that does not
+   exist. Also call an unknown path and a known path with an unsupported method. No response may
+   be a 5xx, no corrupted value may be stored (read the record back), every error must use the
+   project's error envelope, and an input the original answered with success must not start
+   failing. Fix what you find and run the probe again.
+5. Re-scan the refactored code with the catalog signals, including the code you wrote. Report the
+   remaining occurrences honestly; "zero anti-patterns remaining" may only be printed if the
+   re-scan really found none.
+6. Verify the structure checklist: MVC directories, config module without hardcoded secrets,
    models, views/routes, controllers, centralized error handling, single clear entry point.
-5. Stop every process you started and delete artifacts created only by validation (for example a
+7. Stop every process you started and delete artifacts created only by validation (for example a
    freshly created database file). Remove the scratch copy.
-6. If anything fails: diagnose, fix, and re-validate (at most 3 attempts). If it still fails,
+8. If anything fails: diagnose, fix, and re-validate (at most 3 attempts). If it still fails,
    report the failure plainly instead of claiming success.
 
 ### 3.5 Final summary
 
 Print the Phase 3 summary in the exact format of `references/report-template.md`: new structure,
-findings resolved vs remaining, behavior changes, validation results.
+findings resolved vs remaining, behavior changes, validation results. Count a finding as resolved
+only if its impact re-test passed; anything you describe as residual risk that reproduces a
+finding's impact belongs under Remaining.

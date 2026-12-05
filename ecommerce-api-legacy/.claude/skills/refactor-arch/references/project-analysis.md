@@ -36,7 +36,7 @@ secondary languages only if they contain logic.
 ## 3. Framework and version
 
 Find the framework by **dependency name first, import statements second**. Read the version from the
-manifest (`==1.2.3`, `^4.18.2`, `<version>` tag) or from the lock file; if only a range exists, report
+manifest (`==1.2.3`, `^2.0.0`, `<version>` tag) or from the lock file; if only a range exists, report
 the range.
 
 | Signal (dependency or import) | Framework |
@@ -75,7 +75,7 @@ connection is created and whether it is shared globally.
 ## 5. Domain
 
 Infer in one line from: route paths and names, table/model names, README, seed data, log messages.
-Name the main entities in parentheses, for example `E-commerce API (products, orders, users)`.
+Name the main entities in parentheses, for example `Library API (books, members, loans)`.
 Keep the language of the domain terms as they appear in the code.
 
 ## 6. Architecture mapping
@@ -100,7 +100,7 @@ Classify the overall architecture with one label and one sentence of evidence:
 | Monolithic single-file | one file holds routes, logic and SQL |
 | Monolithic, flat modules | several files but no layering (each file mixes concerns) |
 | God class | one class holds schema, routes, logic and reporting |
-| Partially layered | folders such as `models/ routes/ services/ utils/` exist but responsibilities leak (routes with queries, services unused, helpers dead) |
+| Partially layered | some layer folders exist but responsibilities leak (queries outside the data layer, a layer that nothing calls) |
 | Layered MVC | clear dependency direction views -> controllers -> models |
 
 For each layer record: present or absent, location, and contamination (for example "routes contain

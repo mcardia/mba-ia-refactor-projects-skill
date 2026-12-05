@@ -56,7 +56,7 @@ Phase 2 complete. Proceed with refactoring (Phase 3)? [y/n]
 
 1. **Order**: all CRITICAL, then HIGH, MEDIUM, LOW. Inside a severity, order by catalog ID.
 2. **One finding per root cause.** Repeated occurrences go into a single `File:` line listing every
-   location, each with exact lines (`models.py:28, 48-49, 58-60`). A range is `start-end`; a single
+   location, each with exact lines (`store.py:14, 30-31, 52-55`). A range is `start-end`; a single
    line is `line`.
 3. **Line numbers are verified**, copied from a numbered read of the file. A range covers the code
    that exhibits the problem, not the whole file, unless the problem is the whole file (God module).
@@ -73,8 +73,8 @@ Phase 2 complete. Proceed with refactoring (Phase 3)? [y/n]
 ```
 ### [CRITICAL] SQL injection through dynamic query construction (AP-02)
 File: repository.py:21-23, repository.py:40
-Description: Queries are built by concatenating request values: "... WHERE email = '" + email + "'".
-Impact: An attacker can read, alter or delete any table and bypass login with ' OR '1'='1.
+Description: Queries are built by concatenating request values: "... WHERE code = '" + code + "'".
+Impact: An attacker can read, alter or delete any table by sending ' OR '1'='1 as the value.
 Recommendation: Use bound parameters for every value (playbook T-02).
 ```
 
@@ -88,8 +88,8 @@ PHASE 3: REFACTORING COMPLETE
 <tree of the project after refactoring, one line per file with a short role comment>
 
 ## Findings
-Resolved:  <n> of <N>
-Remaining: <list of AP-IDs with one-line reason, or None>
+Resolved:  <n> of <N>   (impact re-tested and no longer reproducible)
+Remaining: <one line per AP-ID: what can still be done and why it was left, or None>
 
 ## Behavior changes
 <one bullet per intentional change (what, why), or: None>
@@ -97,6 +97,8 @@ Remaining: <list of AP-IDs with one-line reason, or None>
 ## Validation
   [x] Application boots without errors            (<command>)
   [x] <n>/<n> endpoints match the baseline         (<number of differences explained>)
+  [x] Impact re-test                               (<N> findings re-tested, <m> still reproducible)
+  [x] Hostile-input probe                          (<n> requests, <k> returned 5xx or stored bad data)
   [x] MVC structure present                        (models, views/routes, controllers)
   [x] Configuration extracted, no hardcoded secrets
   [x] Centralized error handling
@@ -106,4 +108,6 @@ Remaining: <list of AP-IDs with one-line reason, or None>
 
 Use `[x]` only for checks that were executed and passed. Use `[ ]` followed by the reason for any
 check that failed or could not be run. Never print "Zero anti-patterns remaining" unless the
-re-scan found none.
+re-scan found none. `Resolved` plus the number of lines under `Remaining` must equal `<N>`. A
+finding is under `Remaining` whenever its impact can still be produced, fully or in part, even when
+the open part is a deliberate scope decision; say so in its line instead of counting it as resolved.

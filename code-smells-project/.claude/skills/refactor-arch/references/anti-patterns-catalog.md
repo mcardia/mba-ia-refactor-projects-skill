@@ -25,9 +25,9 @@ otherwise the lower one, and say why in the finding.
 ### AP-01 Hardcoded credentials and secrets
 - **What**: passwords, API keys, tokens, signing keys, SMTP/DB credentials written in source.
 - **Signals**: assignments to names containing `secret`, `password`, `passwd`, `pwd`, `key`, `token`,
-  `api_key`, `smtp`, `dbUser`, `dbPass` with a string literal; prefixes such as `pk_live_`, `sk_`,
-  `AKIA`; `app.config['SECRET_KEY'] = '...'`; connection strings with embedded credentials; config
-  objects exported from a utils file.
+  `api_key`, `credential`, `dsn` with a string literal; well-known key prefixes such as `sk_`,
+  `AKIA`, `ghp_`, `xoxb-`; a framework signing key assigned from a literal; connection strings with
+  embedded credentials; configuration objects that hold literals instead of reading the environment.
 - **Why**: anyone with repo access gets production access; rotation requires a code change.
 - **Fix**: T-01.
 
@@ -43,23 +43,29 @@ otherwise the lower one, and say why in the finding.
 - **What**: passwords stored or compared in plaintext, hashed with a broken or home-made scheme, or
   secrets and personal data returned by the API or written to logs.
 - **Signals**: `password == body.password`; `hashlib.md5/sha1(...)` on passwords; custom hash loops
-  (`base64`, truncation, fixed salt); a password/hash field inside a serializer (`to_dict`, response
-  dict); seed data with plaintext passwords; secrets echoed by a health/debug endpoint; card numbers,
-  tokens or passwords in `print`/`console.log`; "tokens" built by concatenation
-  (`'fake-jwt-token-' + id`); default password fallbacks (`pwd || "123456"`).
+  (an encoding used as if it were a hash, a fixed salt); a password/hash field inside a serializer (`to_dict`, response
+  dict); seed data with plaintext passwords; secrets echoed by a status/diagnostic endpoint;
+  personal or payment data, tokens or passwords in `print`/`console.log`; "tokens" built by
+  concatenating a constant with an id; a default password used when the client sends none.
 - **Why**: one leak exposes every account; PCI/LGPD/GDPR violations; forgeable sessions.
 - **Fix**: T-03.
 
 ### AP-04 Unprotected privileged or destructive endpoints
-- **What**: routes that execute raw SQL, reset or delete data, change roles, or expose reports with
-  no authentication or authorization check.
-- **Signals**: paths containing `admin`, `reset`, `query`, `debug`, `drop`; handlers that call
+- **What**: routes that execute raw SQL, wipe or delete data, change roles, or expose data of every
+  account with no authentication or authorization check.
+- **Signals**: paths whose name suggests administration, maintenance, diagnostics or bulk
+  deletion; handlers that call
   `execute(request...)` with client-supplied SQL; `DELETE`/`PUT` handlers with no guard decorator or
   middleware; a client-controlled `role` field accepted on update; no auth middleware anywhere in the
-  project; a login endpoint that issues a token or a `role` column that no route ever verifies.
+  project; a login endpoint that issues a token or a `role` column that no route ever verifies; an
+  update route for user accounts that changes `password` or `email` with no session (account
+  takeover: change the admin's password, log in as the admin).
 - **Why**: any anonymous caller can wipe or read the whole database or escalate privileges.
 - **Fix**: T-04. In the recommendation, name the guard that fits: validate the login token and the
-  user's role when the project already has a login, the admin-token header when it has none.
+  user's role when the project already has a login, the admin-token header when it has none. With a
+  login, also name every update of a user account as needing the account's own session or the
+  privileged role. List in the finding **every** route through which the impact can be produced
+  (all verbs, per-record and listing variants), not one example: Phase 3 guards what is listed.
 
 ### AP-05 God class / God module
 - **What**: one class or file that owns several unrelated responsibilities (routing, validation,
@@ -76,18 +82,18 @@ otherwise the lower one, and say why in the finding.
 ## HIGH
 
 ### AP-06 Business logic in the controller / route layer
-- **What**: pricing, discounts, workflows, state transitions, aggregations or side effects
+- **What**: calculations, workflows, state transitions, aggregations or side effects
   implemented inside request handlers.
 - **Signals**: handlers longer than ~30 lines; arithmetic on domain values; loops over domain
-  collections; payment/notification/email calls inside a handler; status transitions decided in the
-  handler; overdue/discount/total calculations in routes.
+  collections; calls to external systems inside a handler; state transitions decided in the
+  handler; derived values (totals, fees, deadlines) computed in routes.
 - **Why**: logic cannot be reused or unit-tested without an HTTP request.
 - **Fix**: T-06.
 
 ### AP-07 Data access outside the model layer
 - **What**: SQL or ORM queries in routes, controllers, the entry file or helpers.
 - **Signals**: `cursor.execute`, `db.run/get/all`, `Model.query`, `session.query`, `db.session.add`
-  in a file that also defines routes or handlers; `get_db()` called from a controller; queries in
+  in a file that also defines routes or handlers; a connection helper called from a controller; queries in
   `app.py`/`app.js`.
 - **Why**: persistence concerns leak everywhere; schema changes ripple through the whole code base.
 - **Fix**: T-05, T-06.
@@ -95,7 +101,7 @@ otherwise the lower one, and say why in the finding.
 ### AP-08 Global mutable state
 - **What**: module-level variables mutated at runtime and shared by all requests.
 - **Signals**: `global x` statements; module-level `connection = None` lazily set; module-level
-  dict/list used as cache or counter (`sharedCache = {}`, `counter = 0`); exported mutable
+  dict/list used as cache or counter (`lookups = {}`, `counter = 0`); exported mutable
   singletons; counters incremented in handlers.
 - **Why**: hidden coupling, race conditions between requests/threads, order-dependent tests.
 - **Fix**: T-07.
@@ -112,17 +118,18 @@ otherwise the lower one, and say why in the finding.
 - **What**: several dependent writes without a transaction, check-then-act races, deletes that leave
   orphans.
 - **Signals**: sequence of `INSERT`/`UPDATE` across tables with a single (or no) commit and no
-  rollback path; stock read then decremented in separate statements; success/error responses sent
+  rollback path; a quantity or balance read and then updated in separate statements; success/error responses sent
   from inside nested write callbacks; `DELETE` of a parent row with no cascade or child cleanup;
   foreign keys declared but not enforced (`PRAGMA foreign_keys` off); error branches that return
   after partial writes; shared connection with pending uncommitted work.
-- **Why**: partial data after failures, oversold stock, orphan records, silent corruption.
+- **Why**: partial data after failures, lost updates, orphan records, silent corruption.
 - **Fix**: T-08.
 
 ### AP-11 Callback hell / deeply nested asynchronous flow
 - **What**: nested callbacks (4+ levels) driving a flow, manual counters to detect completion.
-- **Signals**: callbacks inside callbacks of `db.get/run/all`; variables such as `pending--` /
-  `if (pending === 0)`; error handling repeated at each level; ignored `err` arguments.
+- **Signals**: callbacks inside callbacks of the database driver; a counter decremented in each
+  callback and compared with zero to detect completion; error handling repeated at each level;
+  ignored `err` arguments.
 - **Why**: unreadable, error-prone, impossible to extend; easy to send two responses or none.
 - **Fix**: T-09.
 
@@ -141,7 +148,7 @@ otherwise the lower one, and say why in the finding.
 ### AP-13 N+1 queries
 - **What**: one query for a list plus one or more extra queries for each element.
 - **Signals**: query execution inside a `for` / `forEach` / comprehension; lazy relationship access in
-  a loop (`len(user.orders)`, `order.user.name`); `Model.query.get(x.fk_id)` per row; several
+  a loop (`len(parent.children)`, `child.parent.name`); `Model.query.get(x.fk_id)` per row; several
   `COUNT(*)` statements that could be one aggregate; nested loops each running a lookup.
 - **Why**: latency grows with data size; database load multiplies.
 - **Fix**: T-10.
@@ -149,7 +156,7 @@ otherwise the lower one, and say why in the finding.
 ### AP-14 Duplicated code
 - **What**: the same logic copied in several places.
 - **Signals**: identical blocks of 5+ lines; row-to-dict mapping repeated per query; the same
-  validation chain in create and update; the same calculation (for example overdue) in many
+  validation chain in create and update; the same derived value computed in many
   handlers; helper or model method exists but handlers reimplement it; same regex/list/constant in
   multiple files.
 - **Why**: fixes must be applied N times; copies drift apart and diverge in behavior.
@@ -158,7 +165,7 @@ otherwise the lower one, and say why in the finding.
 ### AP-15 Missing or weak input validation
 - **What**: external input used without checking type, range, format or existence.
 - **Signals**: `request.get_json()` result used without a `None` check; comparison of unvalidated
-  values (`price < 0` on a string); `int(x)`/`float(x)` on query params without handling errors; no
+  values (a numeric comparison on a value that may be a string); `int(x)`/`float(x)` on query params without handling errors; no
   email/format check; no length limits; ids not checked for existence before update; required body
   fields only checked for presence; client-controlled fields persisted as is.
 - **Why**: 500 errors on bad input, corrupted data, injection surface.
@@ -200,7 +207,7 @@ otherwise the lower one, and say why in the finding.
 ### AP-18 Inconsistent response contract
 - **What**: the same API answers with different shapes or content types.
 - **Signals**: `res.send("text")` next to `res.json({...})`; error bodies that are sometimes plain
-  text, sometimes `{error}`, sometimes `{erro}`; success flags present in some routes only; wrong
+  text, sometimes an object, with different key names; success flags present in some routes only; wrong
   status codes (200 on failure).
 - **Why**: clients need per-route parsing; hard to evolve or document.
 - **Fix**: T-12.
@@ -210,28 +217,28 @@ otherwise the lower one, and say why in the finding.
 ## LOW
 
 ### AP-19 Magic numbers and magic strings
-- **Signals**: numeric literals with business meaning (`> 10000`, `* 0.1`, `< 4`, `substring(0, 10)`,
-  `10000` loop count); repeated string literals for statuses, roles, categories
-  (`'pending'`, `'PAID'`); the same literal in several files.
+- **Signals**: numeric literals with business meaning (thresholds, rates, minimum lengths, slice
+  bounds, iteration counts); repeated string literals for states, roles or categories; the same
+  literal in several files.
 - **Why**: meaning is invisible; changes must be made in many places.
 - **Fix**: T-14.
 
 ### AP-20 Poor naming
-- **Signals**: single-letter or cryptic variables outside tiny scopes (`u`, `e`, `p`, `cc`, `pid`,
-  `p1..p5`, `cursor2`); shadowing built-ins (`id`, `type`, `list`); vague module/class names
-  (`utils`, `Manager`, `helpers`); inconsistent language/convention mix (`get_all_items` vs
-  `list_products`); abbreviated request field names leaked into code.
+- **Signals**: single-letter or cryptic variables outside tiny scopes (`x`, `t`, `tmp`), numbered
+  variants of the same name (`val1..val5`, `conn2`); shadowing built-ins (`id`, `type`, `list`);
+  vague names for modules or classes that hold unrelated things (`Manager`, `Misc`, `Stuff`); two naming conventions or two natural
+  languages mixed for the same concept; abbreviated request field names leaked into code.
 - **Why**: slows every reader; hides intent.
 - **Fix**: T-14.
 
 ### AP-21 Print-style logging
 - **Signals**: `print(`, `console.log(` for operational messages; no logger; log lines containing
-  data that should not be logged; simulated side effects implemented as `print("SENDING EMAIL")`.
+  data that should not be logged; simulated side effects implemented as a `print` call.
 - **Why**: no levels, no structure, noise in output, risk of leaking data.
 - **Fix**: T-14.
 
 ### AP-22 Dead code and unused imports
-- **Signals**: imports never referenced (`os`, `sys`, `json`, `hashlib`, `time`); functions, classes
+- **Signals**: imports never referenced; functions, classes
   or constants never called (search the whole project before concluding); variables assigned and
   unused; exported-but-never-imported symbols; a service class that no module imports; unused
   dependencies in the manifest.
