@@ -1,22 +1,11 @@
-// Business constants shared by every layer.
-const PAYMENT_STATUS = Object.freeze({
-    PAID: 'PAID',
-    DENIED: 'DENIED',
+module.exports = Object.freeze({
+    PAYMENT_STATUS: Object.freeze({ PAID: 'PAID', DENIED: 'DENIED' }),
+    // Simulated gateway rule: cards starting with this prefix are approved.
+    APPROVED_CARD_PREFIX: '4',
+    COURSE_ACTIVE: 1,
+    UNKNOWN_STUDENT: 'Unknown',
+    FIELD_LIMITS: Object.freeze({ NAME: 120, EMAIL: 254, PASSWORD: 128, CARD: 64 }),
+    MAX_ID_DIGITS: 15, // keeps ids inside Number.MAX_SAFE_INTEGER
+    PASSWORD_HASH: Object.freeze({ SALT_BYTES: 16, KEY_LENGTH: 64 }),
+    CARD_VISIBLE_DIGITS: 4,
 });
-
-// Simulated gateway rule: cards whose number starts with this prefix are approved.
-const APPROVED_CARD_PREFIX = '4';
-
-const MAX_CARD_DIGITS = 19;
-const MAX_TEXT_LENGTH = 255;
-
-// Label used in the financial report when an enrollment has no matching user.
-const UNKNOWN_STUDENT = 'Unknown';
-
-module.exports = {
-    PAYMENT_STATUS,
-    APPROVED_CARD_PREFIX,
-    MAX_CARD_DIGITS,
-    MAX_TEXT_LENGTH,
-    UNKNOWN_STUDENT,
-};

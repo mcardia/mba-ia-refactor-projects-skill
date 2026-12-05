@@ -1,14 +1,31 @@
-// Centralized error handler: one JSON envelope, no internal details leaked to clients.
-module.exports = function createErrorHandler({ logger }) {
+const { AppError, NotFoundError } = require('../utils/errors');
+
+const CLIENT_ERROR_MIN = 400;
+const SERVER_ERROR_MIN = 500;
+
+// Unknown paths and unsupported methods use the same JSON envelope as every other error.
+function notFound(req, res, next) {
+    next(new NotFoundError('Rota não encontrada'));
+}
+
+// One envelope for every error: { error: <message> }. Internal details are logged, never returned.
+function createErrorHandler({ logger }) {
     // eslint-disable-next-line no-unused-vars
     return (err, req, res, next) => {
-        // Malformed JSON bodies from express.json() arrive as 400 errors with type 'entity.parse.failed'.
-        const status = err.status || err.statusCode || 500;
-        if (status >= 500) {
-            logger.error('Erro não tratado', { message: err.message, stack: err.stack });
-            return res.status(500).json({ error: 'Erro interno' });
+        if (res.headersSent) return next(err);
+
+        if (err instanceof AppError) return res.status(err.status).json({ error: err.message });
+
+        if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'JSON inválido' });
+
+        const status = Number(err.status || err.statusCode);
+        if (status >= CLIENT_ERROR_MIN && status < SERVER_ERROR_MIN) {
+            return res.status(status).json({ error: err.expose ? err.message : 'Bad Request' });
         }
-        const message = err.type === 'entity.parse.failed' ? 'Bad Request' : err.message;
-        return res.status(status).json({ error: message });
+
+        logger.error('Unhandled error', { error: err.message, stack: err.stack });
+        return res.status(500).json({ error: 'Erro interno' });
     };
-};
+}
+
+module.exports = { createErrorHandler, notFound };

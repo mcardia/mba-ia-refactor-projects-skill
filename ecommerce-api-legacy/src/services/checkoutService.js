@@ -1,32 +1,48 @@
-// Checkout use case: find course, charge card, create user if needed, enroll, record payment.
-const HttpError = require('../utils/httpError');
 const { PAYMENT_STATUS } = require('../config/constants');
+const { ValidationError, UnauthorizedError, NotFoundError, ConflictError } = require('../utils/errors');
 
-module.exports = function createCheckoutService({
-    userModel, courseModel, enrollmentModel, paymentModel, auditLogModel,
-    paymentGateway, inTransaction, logger,
-}) {
-    return {
-        async checkout({ name, email, password, courseId, cardNumber }) {
-            const course = await courseModel.findActiveById(courseId);
-            if (!course) throw new HttpError(404, 'Curso não encontrado');
+function createCheckoutService({ database, models, paymentGateway, passwords }) {
+    const { userModel, courseModel, enrollmentModel, paymentModel, auditLogModel } = models;
 
-            const existingUser = await userModel.findByEmail(email);
-            if (!existingUser && !password) throw new HttpError(400, 'Bad Request');
+    // Existing accounts must prove ownership; new accounts must choose a password (no default).
+    async function resolveBuyer({ email, password }) {
+        const existing = await userModel.findByEmail(email);
+        if (existing) {
+            const valid = password !== undefined && await passwords.verify(password, existing.pass);
+            if (!valid) throw new UnauthorizedError('Credenciais inválidas');
+            return { existingUserId: existing.id, passwordHash: null };
+        }
+        if (password === undefined) throw new ValidationError('Bad Request');
+        return { existingUserId: null, passwordHash: await passwords.hash(password) };
+    }
 
-            const status = paymentGateway.charge(cardNumber, course.price);
-            if (status === PAYMENT_STATUS.DENIED) throw new HttpError(400, 'Pagamento recusado');
+    async function checkout({ name, email, password, courseId, cardNumber }) {
+        const course = await courseModel.findActiveById(courseId);
+        if (!course) throw new NotFoundError('Curso não encontrado');
 
-            const enrollmentId = await inTransaction(async () => {
-                const user = existingUser || await userModel.create({ name, email, password });
-                const newEnrollmentId = await enrollmentModel.create(user.id, course.id);
-                await paymentModel.create(newEnrollmentId, course.price, status);
-                await auditLogModel.record(`Checkout curso ${course.id} por ${user.id}`);
-                return newEnrollmentId;
-            });
+        const buyer = await resolveBuyer({ email, password });
 
-            logger.info('Checkout concluído', { courseId: course.id, enrollmentId });
+        // Payment is decided before any write, so a denied card leaves no trace in the database.
+        const status = await paymentGateway.charge({ cardNumber, amount: course.price });
+        if (status !== PAYMENT_STATUS.PAID) throw new ValidationError('Pagamento recusado');
+
+        return database.inTransaction(async () => {
+            const current = await userModel.findByEmail(email);
+            if (buyer.existingUserId === null && current) throw new ConflictError('E-mail já cadastrado');
+            if (buyer.existingUserId !== null && (!current || current.id !== buyer.existingUserId)) {
+                throw new ConflictError('Usuário alterado durante o checkout');
+            }
+
+            const userId = buyer.existingUserId
+                ?? await userModel.create({ name, email, passwordHash: buyer.passwordHash });
+            const enrollmentId = await enrollmentModel.create(userId, course.id);
+            await paymentModel.create(enrollmentId, course.price, status);
+            await auditLogModel.record(`Checkout curso ${course.id} por ${userId}`);
             return { enrollmentId };
-        },
-    };
-};
+        });
+    }
+
+    return { checkout };
+}
+
+module.exports = { createCheckoutService };

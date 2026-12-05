@@ -1,26 +1,21 @@
-const { run, get } = require('../database/connection');
-const { hashPassword } = require('../utils/password');
-
-module.exports = function createUserModel(db) {
+function createUserModel(database) {
     return {
-        findById(id) {
-            return get(db, 'SELECT id, name, email FROM users WHERE id = ?', [id]);
-        },
-
         findByEmail(email) {
-            return get(db, 'SELECT id, name, email FROM users WHERE email = ?', [email]);
+            return database.get('SELECT id, name, email, pass FROM users WHERE email = ?', [email]);
         },
 
-        async create({ name, email, password }) {
-            const { lastID } = await run(db,
-                'INSERT INTO users (name, email, pass) VALUES (?, ?, ?)',
-                [name, email, hashPassword(password)]);
-            return { id: lastID, name, email };
+        async create({ name, email, passwordHash }) {
+            const result = await database.run('INSERT INTO users (name, email, pass) VALUES (?, ?, ?)',
+                [name, email, passwordHash]);
+            return result.lastID;
         },
 
+        // Enrollments and payments are removed by ON DELETE CASCADE in the same statement.
         async deleteById(id) {
-            const { changes } = await run(db, 'DELETE FROM users WHERE id = ?', [id]);
-            return changes;
+            const result = await database.run('DELETE FROM users WHERE id = ?', [id]);
+            return result.changes;
         },
     };
-};
+}
+
+module.exports = { createUserModel };

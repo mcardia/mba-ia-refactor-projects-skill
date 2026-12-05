@@ -1,15 +1,11 @@
-const { run } = require('../database/connection');
-
-module.exports = function createEnrollmentModel(db) {
+function createEnrollmentModel(database) {
     return {
         async create(userId, courseId) {
-            const { lastID } = await run(db,
-                'INSERT INTO enrollments (user_id, course_id) VALUES (?, ?)', [userId, courseId]);
-            return lastID;
-        },
-
-        deleteByUserId(userId) {
-            return run(db, 'DELETE FROM enrollments WHERE user_id = ?', [userId]);
+            const result = await database.run('INSERT INTO enrollments (user_id, course_id) VALUES (?, ?)',
+                [userId, courseId]);
+            return result.lastID;
         },
     };
-};
+}
+
+module.exports = { createEnrollmentModel };

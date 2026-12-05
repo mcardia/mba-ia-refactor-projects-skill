@@ -1,43 +1,52 @@
 # ecommerce-api-legacy
 
-LMS API (com fluxo de checkout) em Node.js/Express usada como entrada do desafio `refactor-arch`.
+LMS API (com fluxo de checkout) em Node.js/Express, refatorada para MVC.
 
 ## Como rodar
 
 ```bash
 npm install
+export ADMIN_TOKEN="um-token-longo-e-aleatorio"   # necessário para as rotas administrativas
 npm start
 ```
 
-A aplicação sobe em `http://localhost:3000` (ou na porta de `PORT`). O banco SQLite é em memória por padrão e já carrega seeds automaticamente no boot.
+A aplicação sobe em `http://127.0.0.1:3000`. O banco SQLite é em memória por padrão e carrega os
+seeds no boot (usuário `leonan@fullcycle.com.br`, senha `123`).
 
-Exemplos de requisições estão em `api.http`.
-
-## Variáveis de ambiente
-
-Veja `.env.example`.
+A aplicação **não** lê arquivo `.env`; exporte as variáveis no shell (veja `.env.example`):
 
 | Variável | Padrão | Uso |
 |---|---|---|
+| `HOST` | `127.0.0.1` | Interface de escuta (`0.0.0.0` para expor na rede) |
 | `PORT` | `3000` | Porta HTTP |
-| `DATABASE_PATH` | `:memory:` | Arquivo SQLite (ou memória) |
-| `PAYMENT_GATEWAY_KEY` | vazio | Chave do gateway de pagamento |
-| `ADMIN_TOKEN` | vazio | Token exigido no header `X-Admin-Token` pelas rotas administrativas. Vazio = rotas desabilitadas (403) |
-| `LOG_LEVEL` | `info` | `error`, `warn`, `info` ou `debug` |
+| `DATABASE_PATH` | `:memory:` | Caminho do arquivo SQLite |
+| `PAYMENT_GATEWAY_KEY` | vazio | Chave do gateway de pagamento (simulado) |
+| `ADMIN_TOKEN` | vazio | Token exigido no header `X-Admin-Token`; vazio desabilita as rotas admin (403) |
+| `LOG_LEVEL` | `info` | `error`, `warn` ou `info` |
 
-Rotas protegidas por `X-Admin-Token`: `GET /api/admin/financial-report` e `DELETE /api/users/:id`.
+## Rotas
+
+| Método | Caminho | Acesso |
+|---|---|---|
+| POST | `/api/checkout` | público; e-mail já cadastrado exige a senha (`pwd`) da conta |
+| GET | `/api/admin/financial-report` | header `X-Admin-Token` |
+| DELETE | `/api/users/:id` | header `X-Admin-Token`; remove também matrículas e pagamentos do usuário |
+
+Erros respondem sempre JSON no formato `{ "error": "<mensagem>" }`.
 
 ## Estrutura
 
 ```
 src/
 ├── app.js            # composição: config, banco, camadas, servidor
-├── config/           # configuração (env) e constantes de negócio
-├── database/         # conexão, schema, seed, helpers async e transações
-├── models/           # acesso a dados por entidade
-├── services/         # checkout, gateway de pagamento, relatório, remoção de usuário
+├── config/           # variáveis de ambiente e constantes de negócio
+├── database/         # conexão sqlite (promises, transações), schema e seed
+├── models/           # acesso a dados por tabela
+├── services/         # checkout, relatório financeiro, gateway de pagamento
 ├── controllers/      # leitura/validação da requisição e resposta HTTP
-├── routes/           # mapeamento URL -> controller
-├── middlewares/      # tratamento de erros, guarda admin, wrapper async
-└── utils/            # logger, hash de senha, HttpError
+├── routes/           # express.Router por recurso
+├── middlewares/      # async wrapper, guarda admin, tratamento de erros
+└── utils/            # erros, logger, hash de senha
 ```
+
+Exemplos de requisições estão em `api.http`.

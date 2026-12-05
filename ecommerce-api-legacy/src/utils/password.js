@@ -1,13 +1,22 @@
-// Salted scrypt password hashing (Node standard library).
 const crypto = require('crypto');
+const { promisify } = require('util');
+const { PASSWORD_HASH } = require('../config/constants');
 
-const SALT_BYTES = 16;
-const KEY_LENGTH = 64;
+const scrypt = promisify(crypto.scrypt);
 
-function hashPassword(password) {
-    const salt = crypto.randomBytes(SALT_BYTES);
-    const hash = crypto.scryptSync(password, salt, KEY_LENGTH);
-    return `${salt.toString('hex')}:${hash.toString('hex')}`;
+async function hashPassword(password) {
+    const salt = crypto.randomBytes(PASSWORD_HASH.SALT_BYTES);
+    const key = await scrypt(password, salt, PASSWORD_HASH.KEY_LENGTH);
+    return `${salt.toString('hex')}:${key.toString('hex')}`;
 }
 
-module.exports = { hashPassword };
+async function verifyPassword(password, stored) {
+    const [saltHex, keyHex] = String(stored || '').split(':');
+    if (!saltHex || !keyHex) return false;
+    const expected = Buffer.from(keyHex, 'hex');
+    if (expected.length !== PASSWORD_HASH.KEY_LENGTH) return false;
+    const candidate = await scrypt(password, Buffer.from(saltHex, 'hex'), PASSWORD_HASH.KEY_LENGTH);
+    return crypto.timingSafeEqual(candidate, expected);
+}
+
+module.exports = { hashPassword, verifyPassword };

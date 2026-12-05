@@ -1,18 +1,12 @@
-const { run } = require('../database/connection');
-
-module.exports = function createPaymentModel(db) {
+function createPaymentModel(database) {
     return {
         async create(enrollmentId, amount, status) {
-            const { lastID } = await run(db,
+            const result = await database.run(
                 'INSERT INTO payments (enrollment_id, amount, status) VALUES (?, ?, ?)',
                 [enrollmentId, amount, status]);
-            return lastID;
-        },
-
-        deleteByUserId(userId) {
-            return run(db,
-                'DELETE FROM payments WHERE enrollment_id IN (SELECT id FROM enrollments WHERE user_id = ?)',
-                [userId]);
+            return result.lastID;
         },
     };
-};
+}
+
+module.exports = { createPaymentModel };

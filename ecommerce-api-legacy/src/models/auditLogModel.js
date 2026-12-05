@@ -1,10 +1,9 @@
-const { run } = require('../database/connection');
-
-module.exports = function createAuditLogModel(db) {
+function createAuditLogModel(database) {
     return {
-        record(action) {
-            return run(db,
-                "INSERT INTO audit_logs (action, created_at) VALUES (?, datetime('now'))", [action]);
+        async record(action) {
+            await database.run("INSERT INTO audit_logs (action, created_at) VALUES (?, datetime('now'))", [action]);
         },
     };
-};
+}
+
+module.exports = { createAuditLogModel };

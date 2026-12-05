@@ -1,15 +1,18 @@
-// Guard for privileged routes: requires the X-Admin-Token header to match ADMIN_TOKEN.
 const crypto = require('crypto');
-const HttpError = require('../utils/httpError');
+const { ForbiddenError, UnauthorizedError } = require('../utils/errors');
 
-module.exports = function createRequireAdmin({ adminToken }) {
+// The project has no login: privileged routes require the X-Admin-Token header from configuration.
+function createRequireAdmin({ adminToken }) {
+    const expected = Buffer.from(adminToken || '');
+
     return (req, res, next) => {
-        if (!adminToken) return next(new HttpError(403, 'Endpoint desabilitado'));
+        if (expected.length === 0) return next(new ForbiddenError('Endpoint desabilitado'));
         const supplied = Buffer.from(req.get('X-Admin-Token') || '');
-        const expected = Buffer.from(adminToken);
         if (supplied.length !== expected.length || !crypto.timingSafeEqual(supplied, expected)) {
-            return next(new HttpError(401, 'Token de administrador obrigatório'));
+            return next(new UnauthorizedError('Token de administrador obrigatório'));
         }
         return next();
     };
-};
+}
+
+module.exports = { createRequireAdmin };

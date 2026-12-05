@@ -1,8 +1,10 @@
 const express = require('express');
 const asyncHandler = require('../middlewares/asyncHandler');
 
-module.exports = function createUserRoutes({ userController, requireAdmin }) {
+function createUserRoutes({ userController, requireAdmin }) {
     const router = express.Router();
-    router.delete('/api/users/:id', requireAdmin, asyncHandler(userController.remove));
+    router.delete('/users/:id', requireAdmin, asyncHandler(userController.remove));
     return router;
-};
+}
+
+module.exports = { createUserRoutes };

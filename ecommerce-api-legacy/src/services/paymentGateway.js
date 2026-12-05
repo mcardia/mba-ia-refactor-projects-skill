@@ -1,17 +1,25 @@
-// Simulated payment gateway. The key comes from configuration and is never logged.
-const { PAYMENT_STATUS, APPROVED_CARD_PREFIX } = require('../config/constants');
+const { PAYMENT_STATUS, APPROVED_CARD_PREFIX, CARD_VISIBLE_DIGITS } = require('../config/constants');
 
-module.exports = function createPaymentGateway({ apiKey, logger }) {
+// Shows the last digits only when the rest of the number stays hidden.
+function maskCard(cardNumber) {
+    const visible = cardNumber.length > CARD_VISIBLE_DIGITS * 2 ? cardNumber.slice(-CARD_VISIBLE_DIGITS) : '';
+    return `****${visible}`;
+}
+
+// Simulated payment gateway. The API key is injected and never logged; only the last card digits are.
+function createPaymentGateway({ apiKey, logger }) {
     return {
-        charge(cardNumber, amount) {
-            logger.info('Processando pagamento', {
-                cardLast4: cardNumber.slice(-4),
+        async charge({ cardNumber, amount }) {
+            const status = cardNumber.startsWith(APPROVED_CARD_PREFIX) ? PAYMENT_STATUS.PAID : PAYMENT_STATUS.DENIED;
+            logger.info('Payment processed', {
+                card: maskCard(cardNumber),
                 amount,
+                status,
                 gatewayConfigured: Boolean(apiKey),
             });
-            return cardNumber.startsWith(APPROVED_CARD_PREFIX)
-                ? PAYMENT_STATUS.PAID
-                : PAYMENT_STATUS.DENIED;
+            return status;
         },
     };
-};
+}
+
+module.exports = { createPaymentGateway };

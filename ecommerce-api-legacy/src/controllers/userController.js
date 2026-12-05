@@ -1,16 +1,18 @@
-// DELETE /api/users/:id
-const HttpError = require('../utils/httpError');
+const { NotFoundError } = require('../utils/errors');
+const { idValue } = require('./validators');
 
-// Success text kept verbatim from the original API for client compatibility.
-const DELETE_SUCCESS_MESSAGE = 'Usuário deletado, mas as matrículas e pagamentos ficaram sujos no banco.';
-
-module.exports = function createUserController({ userService }) {
+function createUserController({ database, userModel }) {
     return {
         async remove(req, res) {
-            const userId = Number(req.params.id);
-            if (!Number.isInteger(userId) || userId <= 0) throw new HttpError(400, 'Bad Request');
-            await userService.deleteUser(userId);
-            res.send(DELETE_SUCCESS_MESSAGE);
+            const id = idValue(req.params.id);
+            if (id === null) throw new NotFoundError('Usuário não encontrado');
+
+            const deleted = await database.inTransaction(() => userModel.deleteById(id));
+            if (deleted === 0) throw new NotFoundError('Usuário não encontrado');
+
+            res.send('Usuário deletado, junto com suas matrículas e pagamentos.');
         },
     };
-};
+}
+
+module.exports = { createUserController };
