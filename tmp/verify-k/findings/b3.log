@@ -1,0 +1,332 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5413
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /tasks/search HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /tasks/search?q=bug HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /tasks/search?status=pending&priority=1&user_id=1 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /tasks/search?priority=0 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /tasks/search?priority=-1 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /tasks/search?user_id=0 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /tasks/search?priority=%201 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /tasks/search?priority=1%20 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /tasks/search?priority=%2B1 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /tasks/search?priority=1_0 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /tasks/search?status=zzz HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /tasks/search?q=%25 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /tasks/stats HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /users HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /users/1 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /users/1/tasks HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /reports/summary HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /reports/user/1 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /categories HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "GET /tasks?x=1 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[33mGET /tasks/ HTTP/1.1[0m" 404 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[33mGET /users/ HTTP/1.1[0m" 404 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 500 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+[2026-12-05 20:17:31,964] ERROR in app: Exception on /tasks [POST]
+Traceback (most recent call last):
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 1455, in wsgi_app
+    response = self.full_dispatch_request()
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 869, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask_cors/extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 867, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 852, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/private<claude-tmp>/60100327-ee57-4284-8485-e08d189fe600/scratchpad/ka/base/p3/routes/task_routes.py", line 113, in create_task
+    if priority < 1 or priority > 5:
+       ^^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'str' and 'int'
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 500 -
+[2026-12-05 20:17:31,971] ERROR in app: Exception on /tasks [POST]
+Traceback (most recent call last):
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 1455, in wsgi_app
+    response = self.full_dispatch_request()
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 869, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask_cors/extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 867, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 852, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/private<claude-tmp>/60100327-ee57-4284-8485-e08d189fe600/scratchpad/ka/base/p3/routes/task_routes.py", line 113, in create_task
+    if priority < 1 or priority > 5:
+       ^^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'NoneType' and 'int'
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 500 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[31m[1mPOST /tasks HTTP/1.1[0m" 400 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+[2026-12-05 20:17:32,022] ERROR in app: Exception on /tasks [POST]
+Traceback (most recent call last):
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 1455, in wsgi_app
+    response = self.full_dispatch_request()
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 869, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask_cors/extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 867, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 852, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/private<claude-tmp>/60100327-ee57-4284-8485-e08d189fe600/scratchpad/ka/base/p3/routes/task_routes.py", line 142, in create_task
+    task.tags = ','.join(tags)
+                ~~~~~~~~^^^^^^
+TypeError: sequence item 0: expected str instance, int found
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /tasks HTTP/1.1[0m" 500 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /tasks HTTP/1.1[0m" 500 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[31m[1mPOST /tasks HTTP/1.1[0m" 400 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+[2026-12-05 20:17:32,069] ERROR in app: Exception on /tasks/10 [PUT]
+Traceback (most recent call last):
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 1455, in wsgi_app
+    response = self.full_dispatch_request()
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 869, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask_cors/extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 867, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 852, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/private<claude-tmp>/60100327-ee57-4284-8485-e08d189fe600/scratchpad/ka/base/p3/routes/task_routes.py", line 182, in update_task
+    if data['priority'] < 1 or data['priority'] > 5:
+       ^^^^^^^^^^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'NoneType' and 'int'
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPUT /tasks/10 HTTP/1.1[0m" 500 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+[2026-12-05 20:17:32,126] ERROR in app: Exception on /tasks/10 [PUT]
+Traceback (most recent call last):
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 1455, in wsgi_app
+    response = self.full_dispatch_request()
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 869, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask_cors/extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 867, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 852, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/private<claude-tmp>/60100327-ee57-4284-8485-e08d189fe600/scratchpad/ka/base/p3/routes/task_routes.py", line 211, in update_task
+    task.tags = ','.join(data['tags'])
+                ~~~~~~~~^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, int found
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPUT /tasks/10 HTTP/1.1[0m" 500 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+[2026-12-05 20:17:32,137] ERROR in app: Exception on /tasks/10 [PUT]
+Traceback (most recent call last):
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 1455, in wsgi_app
+    response = self.full_dispatch_request()
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 869, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask_cors/extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 867, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 852, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/private<claude-tmp>/60100327-ee57-4284-8485-e08d189fe600/scratchpad/ka/base/p3/routes/task_routes.py", line 167, in update_task
+    if len(data['title']) < 3:
+       ~~~^^^^^^^^^^^^^^^
+TypeError: object of type 'NoneType' has no len()
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPUT /tasks/10 HTTP/1.1[0m" 500 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[31m[1mPUT /tasks/10 HTTP/1.1[0m" 400 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /tasks/10 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[31m[1mPOST /users HTTP/1.1[0m" 400 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[31m[1mPOST /users HTTP/1.1[0m" 400 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /users HTTP/1.1[0m" 500 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[31m[1mPOST /users HTTP/1.1[0m" 400 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[31m[1mPOST /users HTTP/1.1[0m" 400 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[31m[1mPOST /users HTTP/1.1[0m" 400 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /users/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /users/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /users/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPUT /users/3 HTTP/1.1[0m" 500 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /users/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /users/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /users/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /users/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /users/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /users/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /users/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /users/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /users/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /users/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /users/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "[35m[1mPUT /users/3 HTTP/1.1[0m" 500 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /users/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /users/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /users/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /users/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "PUT /users/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:32] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /categories HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /categories HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /categories HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /categories HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /categories HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /categories HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /categories HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /categories HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /categories HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /categories HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /categories HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /categories HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /categories HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /categories HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /categories HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /categories HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "PUT /categories/4 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "PUT /categories/4 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "PUT /categories/4 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPUT /categories/4 HTTP/1.1[0m" 500 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "PUT /categories/4 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "PUT /categories/4 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "PUT /categories/4 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "PUT /categories/4 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "PUT /categories/4 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "PUT /categories/4 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "PUT /categories/4 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "PUT /categories/4 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "PUT /categories/4 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "PUT /categories/4 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "PUT /categories/4 HTTP/1.1" 200 -
+[2026-12-05 20:17:33,143] ERROR in app: Exception on /categories/4 [PUT]
+Traceback (most recent call last):
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 1455, in wsgi_app
+    response = self.full_dispatch_request()
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 869, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask_cors/extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 867, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "./task-manager-api/.venv/lib/python3.15/site-packages/flask/app.py", line 852, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/private<claude-tmp>/60100327-ee57-4284-8485-e08d189fe600/scratchpad/ka/base/p3/routes/report_routes.py", line 197, in update_category
+    if 'name' in data:
+       ^^^^^^^^^^^^^^
+TypeError: argument of type 'NoneType' is not a container or iterable
+127.0.0.1 - - [05/Dec/2026 20:17:33] "[35m[1mPUT /categories/4 HTTP/1.1[0m" 500 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "DELETE /tasks/9 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "DELETE /categories/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "DELETE /users/2 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "GET /reports/user/3 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "GET /users/3/tasks HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "GET /tasks HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 20:17:33] "GET /reports/summary HTTP/1.1" 200 -

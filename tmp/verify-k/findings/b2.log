@@ -1,0 +1,89 @@
+Frankenstein LMS rodando na porta 5412...
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_2
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_3
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_4
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_5
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_6
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_7
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_8
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_9
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_10
+Processando cartão 4 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_11
+Processando cartão 4444444444444444444 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_12
+Processando cartão 4111 1111 1111 1111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_13
+Processando cartão 44444444444444444444444444444444444444444444444444444444444444444 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_14
+Processando cartão 44444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_15
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_16
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_17
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_18
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_19
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_20
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_21
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_22
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_23
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_24
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_25
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_26
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_27
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_28
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_29
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_30
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_31
+Processando cartão 4abc na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_32
+Processando cartão  4111 na chave pk_live_1234567890abcdef
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_2
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_2
+Processando cartão 4111111111111111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_1
+Processando cartão 4111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_34
+Processando cartão 4111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_35
+Processando cartão 4111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_36
+Processando cartão 4111 na chave pk_live_1234567890abcdef
+[LOG] Salvando no cache: last_checkout_37
+UnsupportedMediaTypeError: unsupported charset "ISO-8859-1"
+    at jsonParser (./ecommerce-api-legacy/node_modules/body-parser/lib/types/json.js:130:12)
+    at Layer.handle [as handle_request] (./ecommerce-api-legacy/node_modules/express/lib/router/layer.js:95:5)
+    at trim_prefix (./ecommerce-api-legacy/node_modules/express/lib/router/index.js:328:13)
+    at ./ecommerce-api-legacy/node_modules/express/lib/router/index.js:286:9
+    at router.process_params (./ecommerce-api-legacy/node_modules/express/lib/router/index.js:346:12)
+    at next (./ecommerce-api-legacy/node_modules/express/lib/router/index.js:280:10)
+    at expressInit (./ecommerce-api-legacy/node_modules/express/lib/middleware/init.js:40:5)
+    at Layer.handle [as handle_request] (./ecommerce-api-legacy/node_modules/express/lib/router/layer.js:95:5)
+    at trim_prefix (./ecommerce-api-legacy/node_modules/express/lib/router/index.js:328:13)
+    at ./ecommerce-api-legacy/node_modules/express/lib/router/index.js:286:9

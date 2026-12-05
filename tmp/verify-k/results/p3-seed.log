@@ -1,0 +1,6 @@
+Seed concluído com sucesso!
+  3 usuários
+  4 categorias
+  10 tasks
+<sys>:0: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x107a760a0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback

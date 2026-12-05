@@ -1,0 +1,13 @@
+2026-12-05 20:12:26,038 INFO __main__: Servidor iniciado em http://127.0.0.1:5401
+ * Serving Flask app 'app'
+ * Debug mode: off
+2026-12-05 20:12:26,048 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5401
+2026-12-05 20:12:26,048 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2026-12-05 20:12:27,809 INFO controllers.usuario_controller: Login falhou
+2026-12-05 20:12:27,810 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:27] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2026-12-05 20:12:27,866 INFO controllers.usuario_controller: Login bem-sucedido: id 1
+2026-12-05 20:12:27,867 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:27] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:12:27,920 INFO controllers.usuario_controller: Login bem-sucedido: id 2
+2026-12-05 20:12:27,921 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:27] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:12:27,929 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:27] "[31m[1mPOST /admin/query HTTP/1.1[0m" 401 -

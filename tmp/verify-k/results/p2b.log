@@ -1,0 +1,4 @@
+{"time":"2026-12-05T23:14:12.253Z","level":"info","message":"Frankenstein LMS rodando na porta 5412...","host":"127.0.0.1"}
+{"time":"2026-12-05T23:14:17.070Z","level":"info","message":"Payment processed","card":"****4444","amount":497,"status":"PAID","gatewayConfigured":false}
+{"time":"2026-12-05T23:14:17.092Z","level":"info","message":"Payment processed","card":"****4444","amount":997,"status":"DENIED","gatewayConfigured":false}
+{"time":"2026-12-05T23:14:17.111Z","level":"info","message":"Payment processed","card":"****2222","amount":497,"status":"PAID","gatewayConfigured":false}

@@ -1,0 +1,7 @@
+
+> desafio-arquitetura-ia-boilerplate@1.0.0 start
+> node src/app.js
+
+{"time":"2026-12-05T23:13:21.091Z","level":"info","message":"Frankenstein LMS rodando na porta 5412...","host":"127.0.0.1"}
+{"time":"2026-12-05T23:13:36.386Z","level":"info","message":"Payment processed","card":"****4444","amount":497,"status":"PAID","gatewayConfigured":false}
+{"time":"2026-12-05T23:13:36.408Z","level":"info","message":"Payment processed","card":"****4444","amount":997,"status":"DENIED","gatewayConfigured":false}

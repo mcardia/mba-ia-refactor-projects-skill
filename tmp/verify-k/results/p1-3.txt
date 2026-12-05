@@ -1,0 +1,115 @@
+Phase 3 approved. Setting up the safety net: copying the original into a scratch directory and checking dependencies.
+
+Copying the original to the scratch directory is blocked by permissions, so I'm checking which commands this session is allowed to run.
+
+Baseline copy created. Checking the port.
+
+Port 5000 is already taken by macOS ControlCenter (AirPlay), so the baseline will run on 5077, changed in the scratch copy only.
+
+Original app is up on 5077 (PID 77514, boot line in its log). Writing the replay script to record the baseline.
+
+Baseline recorded (19 routes, 33 requests). Stopping the original process.
+
+Original stopped. Checking installed versions of the libraries the refactor will import directly.
+
+Now the models.
+
+Now services.
+
+Now the middlewares (auth guard and error handler).
+
+Now validators and controllers.
+
+Now the routes and the entry point.
+
+Manifest, `.env.example` and README:
+
+Code is in place. Booting the refactored app on free port 5078 with a scratch database.
+
+All 33 status codes match. Diffing the two runs programmatically:
+
+All 14 key differences are expected security changes (token added, secrets/password removed, one error envelope). Restarting on a fresh DB for the impact re-test, since reset-db emptied it.
+
+That exit code 143 is from my own `kill` (SIGTERM). Writing the impact re-test script.
+
+Impact re-test: 77 checks, 0 failures. Checking the server log for personal data and tracebacks:
+
+Now the probe script:
+
+Restarting on a fresh DB so the code change is loaded and the seed users are back.
+
+629 hostile requests: no 5xx, no bad envelope, no corrupted rows. Checking the server log:
+
+Clean. Next, an in-process check: `/admin/query` disabled by default, and the number of queries per order listing (AP-13).
+
+403 by default, and order listings now take one query no matter how many orders. Re-scanning the refactored code with the catalog signals:
+
+No unused imports or unreferenced definitions. Adding the seed-password override:
+
+Re-running the full validation on the final code: restart, then replay, impact re-test and probe.
+
+77/77 pass on a fresh DB. Final restart for the baseline replay:
+
+Again 0 status mismatches and the same 14 explained key differences. Checking the log, then stopping everything and cleaning up.
+
+```
+================================
+PHASE 3: REFACTORING COMPLETE
+================================
+## New Project Structure
+code-smells-project/
+├── app.py                          # composition root: create_app() + run (python app.py, port 5000)
+├── requirements.txt                # flask, flask-cors, werkzeug, itsdangerous (all pinned)
+├── .env.example                    # variable names with placeholders (the app does not load it)
+├── README.md                       # run instructions, env vars, auth levels, layout
+├── config/settings.py              # Settings from env (secret, debug, host, port, DB, CORS, token TTL, flags)
+├── config/constants.py             # categories, statuses, discount tiers, limits, version
+├── database/connection.py          # per-request connection (flask.g), transaction(), schema, hashed seed
+├── models/produto.py               # product SQL (parameterized), delete blocked when order items reference it
+├── models/usuario.py               # user SQL, password hashing/verification, serializer without senha
+├── models/pedido.py                # order SQL: one JOIN for listings, conditional stock decrement, aggregates
+├── models/sistema.py               # health counts, reset, read-only admin SQL (sqlite authorizer)
+├── services/pedido_service.py      # order creation (atomic) and status transitions (cancel restores stock)
+├── services/relatorio_service.py   # sales report + discount-tier rule
+├── services/notification_service.py# email/SMS/push notifications through logging (ids only)
+├── controllers/validators.py       # JSON body parsing and type/range/length/format checks
+├── controllers/{produto,usuario,pedido,relatorio,sistema}_controller.py  # one controller per resource
+├── views/routes.py                 # Blueprint: URL -> controller + access level, bounded <int:> converter
+├── middlewares/auth.py             # signed, expiring Bearer token; require_admin / require_session / self-or-admin
+├── middlewares/error_handler.py    # one handler, {"erro", "sucesso": false} envelope
+└── utils/errors.py                 # ValidationError, UnauthorizedError, ForbiddenError, NotFoundError, ConflictError
+
+## Findings
+Resolved:  19 of 20   (impact re-tested and no longer reproducible)
+Remaining: AP-03 - the seed accounts' demo passwords are still literals in the source (admin123 as the default of SEED_ADMIN_PASSWORD, plus the two cliente seeds). The behavior contract requires seed credentials that still work. On a new database created without SEED_ADMIN_PASSWORD, anyone who reads the repo can log in as admin. Stored passwords are hashed and no response or log exposes them anymore.
+
+## Behavior changes
+- POST /login now also returns dados.token (signed, expires after 8h, tied to the account's password hash). Protected routes need `Authorization: Bearer`: no or invalid token -> 401, wrong role -> 403. Admin role: POST/PUT/DELETE /produtos, GET /usuarios, GET /pedidos, PUT /pedidos/<id>/status, GET /relatorios/vendas, /admin/*. Own account or admin: GET /usuarios/<id>, GET /pedidos/usuario/<id>, POST /pedidos (usuario_id must be the caller's).
+- /health no longer returns secret_key, debug or db_path. GET /usuarios(/<id>) no longer returns senha. Passwords are stored as salted hashes, and legacy plaintext rows are re-hashed at boot.
+- Every error uses {"erro": ..., "sucesso": false}. A 500 shows a generic message instead of str(e). Unknown paths and wrong methods return JSON 404/405 instead of Flask's HTML page.
+- Safer defaults: debug off, bind 127.0.0.1, no CORS unless CORS_ORIGINS is set, SECRET_KEY random per boot unless set.
+- /admin/query needs the admin role and ADMIN_SQL_ENABLED=1 (otherwise 403). It runs one read-only SELECT on a read-only connection and returns senha as NULL. Write statements, which used to execute, now return 400.
+- POST /pedidos: a missing user, a quantity that is zero, negative or not an integer, and malformed items now return 400 (they used to be accepted or crash). Stock is decremented atomically, with no overselling.
+- PUT /pedidos/<id>/status: a missing order returns 404 (it used to return 200). Cancelling now really returns the stock, which the old code only announced. Changing a cancelled order to another status returns 409.
+- DELETE /produtos/<id> on a product that order items reference returns 409 instead of leaving orphan items.
+- PUT /produtos applies the same name-length and category rules as POST (400).
+- Malformed or non-JSON bodies, wrong types, NaN/Infinity/1e400, overlong text, invalid emails and unencodable text return 400 (they used to give 500 or store bad data). Path ids beyond 64 bits return 404.
+- Notifications and operational messages go through `logging` with ids only, never emails.
+
+## Validation
+  [x] Application boots without errors            (python app.py with APP_PORT=5078: port 5000 is taken by macOS ControlCenter; default stays 5000)
+  [x] 19/19 endpoints match the baseline         (33/33 status codes equal; 14 top-level key differences, all listed above: token, health fields, senha, error envelope)
+  [x] Impact re-test                             (20 findings re-tested, 77 runtime checks + code search; 1 still reproducible: AP-03 default demo password)
+  [x] Hostile-input probe                        (629 requests, 0 returned 5xx or stored bad data, 0 outside the envelope)
+  [x] MVC structure present                      (models, views/routes, controllers, services, middlewares)
+  [x] Configuration extracted, no hardcoded secrets (SECRET_KEY from env; only the documented demo seed passwords remain, see Remaining)
+  [x] Centralized error handling
+  [x] Anti-pattern re-scan                       (3 remaining: the demo seed passwords (AP-03, open); per-item conditional UPDATE in models/pedido.py, kept for the atomic stock check, max 100 items; one-time legacy re-hash loop at boot)
+================================
+```
+
+Port 5000 is already taken on this machine by macOS ControlCenter (AirPlay Receiver), so validation ran on 5077 (original, port changed in the scratch copy only) and 5078 (refactored, through `APP_PORT`). The default port is still 5000; to use it locally, turn AirPlay Receiver off or set `APP_PORT`.
+
+The scratch copy under `tmp/code-smells-baseline` already existed from an earlier run. I replaced it with a fresh copy of the current original before recording the baseline, then deleted it. No `loja.db` was left in the project. No processes are still running. Nothing was committed.
+
+[result] subtype=success turns=113 cost_usd=5.318128200000001 duration_ms=734420

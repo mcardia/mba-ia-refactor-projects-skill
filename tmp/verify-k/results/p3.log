@@ -1,0 +1,37 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+2026-12-05 20:13:24,616 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5413
+2026-12-05 20:13:24,616 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2026-12-05 20:13:36,496 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "GET / HTTP/1.1" 200 -
+2026-12-05 20:13:36,497 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "GET /health HTTP/1.1" 200 -
+2026-12-05 20:13:36,497 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mGET /tasks HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,498 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mGET /tasks/1 HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,499 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mGET /tasks/999 HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,499 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mGET /tasks/search?q=bug HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,500 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mGET /tasks/search?status=pending&priority=1 HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,500 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mGET /tasks/search?priority=abc HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,506 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "GET /tasks/stats HTTP/1.1" 200 -
+2026-12-05 20:13:36,511 INFO controllers.task_controller: Task created: id=11
+2026-12-05 20:13:36,511 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+2026-12-05 20:13:36,512 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mPOST /tasks HTTP/1.1[0m" 400 -
+2026-12-05 20:13:36,513 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mPOST /tasks HTTP/1.1[0m" 400 -
+2026-12-05 20:13:36,513 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mPUT /tasks/11 HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,514 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mDELETE /tasks/11 HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,514 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mGET /users HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,515 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mGET /users/1 HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,516 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mPOST /users HTTP/1.1[0m" 400 -
+2026-12-05 20:13:36,516 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mPOST /users HTTP/1.1[0m" 400 -
+2026-12-05 20:13:36,517 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mPOST /users HTTP/1.1[0m" 400 -
+2026-12-05 20:13:36,517 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mPUT /users/4 HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,518 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mGET /users/1/tasks HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,569 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:13:36,618 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,619 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mGET /reports/summary HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,619 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mGET /reports/user/1 HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,620 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "GET /categories HTTP/1.1" 200 -
+2026-12-05 20:13:36,623 INFO controllers.category_controller: Category created: id=5
+2026-12-05 20:13:36,623 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[35m[1mPOST /categories HTTP/1.1[0m" 201 -
+2026-12-05 20:13:36,623 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mPUT /categories/5 HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,624 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mDELETE /categories/5 HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,624 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mDELETE /users/4 HTTP/1.1[0m" 401 -

@@ -1,0 +1,39 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+2026-12-05 17:53:36,747 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5100
+2026-12-05 17:53:36,747 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2026-12-05 17:53:37,028 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "GET / HTTP/1.1" 200 -
+2026-12-05 17:53:37,076 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "GET / HTTP/1.1" 200 -
+2026-12-05 17:53:37,077 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "GET /health HTTP/1.1" 200 -
+2026-12-05 17:53:37,082 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "GET /tasks HTTP/1.1" 200 -
+2026-12-05 17:53:37,083 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "GET /tasks/1 HTTP/1.1" 200 -
+2026-12-05 17:53:37,084 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "[33mGET /tasks/999 HTTP/1.1[0m" 404 -
+2026-12-05 17:53:37,085 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "GET /tasks/search?q=bug HTTP/1.1" 200 -
+2026-12-05 17:53:37,086 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "GET /tasks/search?status=pending&priority=1 HTTP/1.1" 200 -
+2026-12-05 17:53:37,086 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "[31m[1mGET /tasks/search?priority=abc HTTP/1.1[0m" 400 -
+2026-12-05 17:53:37,088 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "GET /tasks/stats HTTP/1.1" 200 -
+2026-12-05 17:53:37,091 INFO controllers.task_controller: Task criada: 11
+2026-12-05 17:53:37,091 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+2026-12-05 17:53:37,092 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "[31m[1mPOST /tasks HTTP/1.1[0m" 400 -
+2026-12-05 17:53:37,092 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "[31m[1mPOST /tasks HTTP/1.1[0m" 400 -
+2026-12-05 17:53:37,094 INFO controllers.task_controller: Task atualizada: 11
+2026-12-05 17:53:37,094 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "PUT /tasks/11 HTTP/1.1" 200 -
+2026-12-05 17:53:37,094 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "[31m[1mDELETE /tasks/11 HTTP/1.1[0m" 401 -
+2026-12-05 17:53:37,095 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "GET /users HTTP/1.1" 200 -
+2026-12-05 17:53:37,096 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "GET /users/1 HTTP/1.1" 200 -
+2026-12-05 17:53:37,145 INFO controllers.user_controller: Usuário criado: 4
+2026-12-05 17:53:37,145 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+2026-12-05 17:53:37,146 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "[31m[1mPOST /users HTTP/1.1[0m" 401 -
+2026-12-05 17:53:37,146 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "[31m[1mPOST /users HTTP/1.1[0m" 400 -
+2026-12-05 17:53:37,147 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "[31m[1mPUT /users/4 HTTP/1.1[0m" 401 -
+2026-12-05 17:53:37,147 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "GET /users/1/tasks HTTP/1.1" 200 -
+2026-12-05 17:53:37,195 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "POST /login HTTP/1.1" 200 -
+2026-12-05 17:53:37,243 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2026-12-05 17:53:37,243 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "[31m[1mGET /reports/summary HTTP/1.1[0m" 401 -
+2026-12-05 17:53:37,244 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "[31m[1mGET /reports/user/1 HTTP/1.1[0m" 401 -
+2026-12-05 17:53:37,245 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "GET /categories HTTP/1.1" 200 -
+2026-12-05 17:53:37,247 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "[35m[1mPOST /categories HTTP/1.1[0m" 201 -
+2026-12-05 17:53:37,248 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "PUT /categories/5 HTTP/1.1" 200 -
+2026-12-05 17:53:37,249 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "[31m[1mDELETE /categories/5 HTTP/1.1[0m" 401 -
+2026-12-05 17:53:37,249 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 17:53:37] "[31m[1mDELETE /users/4 HTTP/1.1[0m" 401 -

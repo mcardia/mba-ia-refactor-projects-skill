@@ -1,0 +1,48 @@
+2026-12-05 20:14:12,364 INFO __main__: Servidor iniciado em http://127.0.0.1:5411
+ * Serving Flask app 'app'
+ * Debug mode: off
+2026-12-05 20:14:12,371 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5411
+2026-12-05 20:14:12,371 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2026-12-05 20:14:16,801 INFO controllers.usuario_controller: Login bem-sucedido: id 1
+2026-12-05 20:14:16,801 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:14:16,802 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "GET / HTTP/1.1" 200 -
+2026-12-05 20:14:16,803 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "GET /health HTTP/1.1" 200 -
+2026-12-05 20:14:16,804 INFO controllers.produto_controller: Listando 10 produtos
+2026-12-05 20:14:16,804 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "GET /produtos HTTP/1.1" 200 -
+2026-12-05 20:14:16,804 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "GET /produtos/1 HTTP/1.1" 200 -
+2026-12-05 20:14:16,805 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "[33mGET /produtos/999 HTTP/1.1[0m" 404 -
+2026-12-05 20:14:16,805 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "GET /produtos/busca?q=Mouse HTTP/1.1" 200 -
+2026-12-05 20:14:16,805 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "GET /produtos/busca?categoria=moveis&preco_max=2000 HTTP/1.1" 200 -
+2026-12-05 20:14:16,806 INFO controllers.produto_controller: Produto criado com ID: 11
+2026-12-05 20:14:16,806 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "[35m[1mPOST /produtos HTTP/1.1[0m" 201 -
+2026-12-05 20:14:16,807 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:14:16,808 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "PUT /produtos/11 HTTP/1.1" 200 -
+2026-12-05 20:14:16,808 INFO controllers.produto_controller: Produto 11 deletado
+2026-12-05 20:14:16,808 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "DELETE /produtos/11 HTTP/1.1" 200 -
+2026-12-05 20:14:16,809 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "GET /usuarios HTTP/1.1" 200 -
+2026-12-05 20:14:16,809 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "GET /usuarios/1 HTTP/1.1" 200 -
+2026-12-05 20:14:16,810 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "[33mGET /usuarios/999 HTTP/1.1[0m" 404 -
+2026-12-05 20:14:16,854 INFO controllers.usuario_controller: Usuário criado: id 4
+2026-12-05 20:14:16,854 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "[35m[1mPOST /usuarios HTTP/1.1[0m" 201 -
+2026-12-05 20:14:16,898 INFO controllers.usuario_controller: Login bem-sucedido: id 1
+2026-12-05 20:14:16,899 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:14:16,943 INFO controllers.usuario_controller: Login falhou
+2026-12-05 20:14:16,943 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2026-12-05 20:14:16,987 INFO controllers.usuario_controller: Login bem-sucedido: id 4
+2026-12-05 20:14:16,987 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:14:16,988 INFO services.notification_service: Notificação email: pedido 1 criado para usuário 2
+2026-12-05 20:14:16,988 INFO services.notification_service: Notificação sms: pedido 1 criado para usuário 2
+2026-12-05 20:14:16,988 INFO services.notification_service: Notificação push: pedido 1 criado para usuário 2
+2026-12-05 20:14:16,988 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:14:16,989 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:14:16,989 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:14:16,990 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "GET /pedidos HTTP/1.1" 200 -
+2026-12-05 20:14:16,990 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "GET /pedidos/usuario/2 HTTP/1.1" 200 -
+2026-12-05 20:14:16,991 INFO services.notification_service: Notificação: pedido 1 aprovado, preparar envio
+2026-12-05 20:14:16,991 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "PUT /pedidos/1/status HTTP/1.1" 200 -
+2026-12-05 20:14:16,992 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:14:16,992 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "GET /relatorios/vendas HTTP/1.1" 200 -
+2026-12-05 20:14:16,993 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "[31m[1mPOST /admin/query HTTP/1.1[0m" 403 -
+2026-12-05 20:14:16,993 WARNING controllers.sistema_controller: Banco de dados resetado
+2026-12-05 20:14:16,993 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:16] "POST /admin/reset-db HTTP/1.1" 200 -

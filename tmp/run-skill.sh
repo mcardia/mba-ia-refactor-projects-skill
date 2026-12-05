@@ -6,7 +6,7 @@ repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 proj="$1"; name="$2"; prompt="$3"; mode="$4"; cont="${5:-}"
 
 read_tools='Read Grep Glob Bash(wc:*) Bash(ls:*) Bash(find:*) Bash(cat:*) Bash(head:*) Bash(tail:*) Bash(grep:*) Bash(nl:*)'
-edit_tools="$read_tools Write Edit Bash(python3:*) Bash(python:*) Bash(pip:*) Bash(.venv/bin/python:*) Bash(.venv/bin/pip:*) Bash(./.venv/bin/python:*) Bash(npm:*) Bash(node:*) Bash(curl:*) Bash(cp:*) Bash(mkdir:*) Bash(mv:*) Bash(sleep:*) Bash(kill:*) Bash(nohup:*) Bash(timeout:*) Bash(echo:*) Bash(ps:*) Bash(ss:*) Bash(rm -f *.db)"
+edit_tools="$read_tools Write Edit Bash(python3:*) Bash(python:*) Bash(pip:*) Bash(.venv/bin/python:*) Bash(.venv/bin/pip:*) Bash(./.venv/bin/python:*) Bash(npm:*) Bash(node:*) Bash(curl:*) Bash(cp:*) Bash(mkdir:*) Bash(mv:*) Bash(sleep:*) Bash(kill:*) Bash(nohup:*) Bash(timeout:*) Bash(echo:*) Bash(ps:*) Bash(ss:*) Bash(lsof:*) Bash(rm -f *.db)"
 
 if [ "$mode" = "edit" ]; then tools="$edit_tools"; perm=acceptEdits; else tools="$read_tools"; perm=default; fi
 

@@ -1,0 +1,5 @@
+# Reproduction of the reviewer's finding against the refactor of the p3h run (git: 'refactor(task-manager-api): guard audited routes with login session and role')
+# seeded database, no token sent in step 1
+1. anonymous PUT /users/1 {"password": ...}           -> 200
+2. POST /login as the seed admin with the new password -> 200
+3. DELETE /users/3 with that admin token              -> 200

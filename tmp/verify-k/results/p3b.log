@@ -1,0 +1,84 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+2026-12-05 20:14:12,791 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5413
+2026-12-05 20:14:12,791 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2026-12-05 20:14:17,217 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:14:17,218 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "GET / HTTP/1.1" 200 -
+2026-12-05 20:14:17,218 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "GET /health HTTP/1.1" 200 -
+2026-12-05 20:14:17,221 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "GET /tasks HTTP/1.1" 200 -
+2026-12-05 20:14:17,222 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "GET /tasks/1 HTTP/1.1" 200 -
+2026-12-05 20:14:17,222 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "[33mGET /tasks/999 HTTP/1.1[0m" 404 -
+2026-12-05 20:14:17,224 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "GET /tasks/search?q=bug HTTP/1.1" 200 -
+2026-12-05 20:14:17,225 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "GET /tasks/search?status=pending&priority=1 HTTP/1.1" 200 -
+2026-12-05 20:14:17,225 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "[31m[1mGET /tasks/search?priority=abc HTTP/1.1[0m" 400 -
+2026-12-05 20:14:17,227 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "GET /tasks/stats HTTP/1.1" 200 -
+2026-12-05 20:14:17,233 INFO controllers.task_controller: Task created: id=11
+2026-12-05 20:14:17,233 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+2026-12-05 20:14:17,233 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "[31m[1mPOST /tasks HTTP/1.1[0m" 400 -
+2026-12-05 20:14:17,234 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "[31m[1mPOST /tasks HTTP/1.1[0m" 400 -
+2026-12-05 20:14:17,235 INFO controllers.task_controller: Task updated: id=11
+2026-12-05 20:14:17,236 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "PUT /tasks/11 HTTP/1.1" 200 -
+2026-12-05 20:14:17,237 INFO controllers.task_controller: Task deleted: id=11
+2026-12-05 20:14:17,237 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "DELETE /tasks/11 HTTP/1.1" 200 -
+2026-12-05 20:14:17,238 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "GET /users HTTP/1.1" 200 -
+2026-12-05 20:14:17,239 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "GET /users/1 HTTP/1.1" 200 -
+2026-12-05 20:14:17,240 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "[31m[1mPOST /users HTTP/1.1[0m" 400 -
+2026-12-05 20:14:17,240 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "[31m[1mPOST /users HTTP/1.1[0m" 400 -
+2026-12-05 20:14:17,240 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "[31m[1mPOST /users HTTP/1.1[0m" 400 -
+2026-12-05 20:14:17,241 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "[33mPUT /users/4 HTTP/1.1[0m" 404 -
+2026-12-05 20:14:17,242 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "GET /users/1/tasks HTTP/1.1" 200 -
+2026-12-05 20:14:17,287 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:14:17,333 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2026-12-05 20:14:17,337 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "GET /reports/summary HTTP/1.1" 200 -
+2026-12-05 20:14:17,338 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "GET /reports/user/1 HTTP/1.1" 200 -
+2026-12-05 20:14:17,339 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "GET /categories HTTP/1.1" 200 -
+2026-12-05 20:14:17,340 INFO controllers.category_controller: Category created: id=5
+2026-12-05 20:14:17,340 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "[35m[1mPOST /categories HTTP/1.1[0m" 201 -
+2026-12-05 20:14:17,342 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "PUT /categories/5 HTTP/1.1" 200 -
+2026-12-05 20:14:17,344 INFO controllers.category_controller: Category deleted: id=5
+2026-12-05 20:14:17,344 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "DELETE /categories/5 HTTP/1.1" 200 -
+2026-12-05 20:14:17,344 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:17] "[33mDELETE /users/4 HTTP/1.1[0m" 404 -
+2026-12-05 20:14:31,946 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:31] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:14:31,947 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:31] "GET / HTTP/1.1" 200 -
+2026-12-05 20:14:31,947 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:31] "GET /health HTTP/1.1" 200 -
+2026-12-05 20:14:31,948 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:31] "GET /tasks HTTP/1.1" 200 -
+2026-12-05 20:14:31,949 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:31] "GET /tasks/1 HTTP/1.1" 200 -
+2026-12-05 20:14:31,950 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:31] "[33mGET /tasks/999 HTTP/1.1[0m" 404 -
+2026-12-05 20:14:31,950 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:31] "GET /tasks/search?q=bug HTTP/1.1" 200 -
+2026-12-05 20:14:31,951 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:31] "GET /tasks/search?status=pending&priority=1 HTTP/1.1" 200 -
+2026-12-05 20:14:31,952 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:31] "[31m[1mGET /tasks/search?priority=abc HTTP/1.1[0m" 400 -
+2026-12-05 20:14:31,952 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:31] "GET /tasks/stats HTTP/1.1" 200 -
+2026-12-05 20:14:31,954 INFO controllers.task_controller: Task created: id=11
+2026-12-05 20:14:31,954 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:31] "[35m[1mPOST /tasks HTTP/1.1[0m" 201 -
+2026-12-05 20:14:31,954 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:31] "[31m[1mPOST /tasks HTTP/1.1[0m" 400 -
+2026-12-05 20:14:31,955 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:31] "[31m[1mPOST /tasks HTTP/1.1[0m" 400 -
+2026-12-05 20:14:31,955 INFO controllers.task_controller: Task updated: id=11
+2026-12-05 20:14:31,956 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:31] "PUT /tasks/11 HTTP/1.1" 200 -
+2026-12-05 20:14:31,956 INFO controllers.task_controller: Task deleted: id=11
+2026-12-05 20:14:31,956 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:31] "DELETE /tasks/11 HTTP/1.1" 200 -
+2026-12-05 20:14:31,957 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:31] "GET /users HTTP/1.1" 200 -
+2026-12-05 20:14:31,958 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:31] "GET /users/1 HTTP/1.1" 200 -
+2026-12-05 20:14:32,006 INFO controllers.user_controller: User created: id=4
+2026-12-05 20:14:32,006 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+2026-12-05 20:14:32,057 INFO controllers.user_controller: User created: id=5
+2026-12-05 20:14:32,058 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:32] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+2026-12-05 20:14:32,058 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:32] "[31m[1mPOST /users HTTP/1.1[0m" 400 -
+2026-12-05 20:14:32,060 INFO controllers.user_controller: User updated: id=4
+2026-12-05 20:14:32,060 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:32] "PUT /users/4 HTTP/1.1" 200 -
+2026-12-05 20:14:32,062 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:32] "GET /users/1/tasks HTTP/1.1" 200 -
+2026-12-05 20:14:32,111 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:32] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:14:32,160 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:32] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2026-12-05 20:14:32,162 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:32] "GET /reports/summary HTTP/1.1" 200 -
+2026-12-05 20:14:32,163 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:32] "GET /reports/user/1 HTTP/1.1" 200 -
+2026-12-05 20:14:32,164 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:32] "GET /categories HTTP/1.1" 200 -
+2026-12-05 20:14:32,167 INFO controllers.category_controller: Category created: id=5
+2026-12-05 20:14:32,167 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:32] "[35m[1mPOST /categories HTTP/1.1[0m" 201 -
+2026-12-05 20:14:32,168 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:32] "PUT /categories/5 HTTP/1.1" 200 -
+2026-12-05 20:14:32,170 INFO controllers.category_controller: Category deleted: id=5
+2026-12-05 20:14:32,170 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:32] "DELETE /categories/5 HTTP/1.1" 200 -
+2026-12-05 20:14:32,172 INFO controllers.user_controller: User deleted: id=4
+2026-12-05 20:14:32,172 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:14:32] "DELETE /users/4 HTTP/1.1" 200 -
+2026-12-05 20:15:07,537 INFO controllers.user_controller: User created: id=6
+2026-12-05 20:15:07,537 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:15:07] "[35m[1mPOST /users HTTP/1.1[0m" 201 -
+2026-12-05 20:15:07,544 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:15:07] "[31m[1mPOST /users HTTP/1.1[0m" 401 -

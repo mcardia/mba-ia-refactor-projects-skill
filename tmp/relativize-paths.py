@@ -22,6 +22,8 @@ RULES = [
     (re.compile(re.escape(HOME) + "/"), "~/"),
     (re.compile("/" + re.escape(HOME_KEY) + r"-[^/\"\\\s]+"), "/<project-key>"),
     (re.compile(r"(?<=\s)" + re.escape(USER) + r"(?=\s+\d{4}-\d{2}-\d{2})"), "user"),
+    # the user column of process and socket listings (ps, lsof)
+    (re.compile(r"(?<![\w/.@-])" + re.escape(USER) + r"(?![\w/.@-])"), "user"),
 ]
 
 

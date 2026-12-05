@@ -1,0 +1,262 @@
+[
+ {
+  "step": "GET /",
+  "status": 200,
+  "keys": [
+   "endpoints",
+   "mensagem",
+   "versao"
+  ],
+  "snippet": "{\"endpoints\":{\"health\":\"/health\",\"login\":\"/login\",\"pedidos\":\"/pedidos\",\"produtos\":\"/produtos\",\"relatorios\":\"/relatorios/vendas\",\"usuarios\":\""
+ },
+ {
+  "step": "GET /health",
+  "status": 200,
+  "keys": [
+   "ambiente",
+   "counts",
+   "database",
+   "status",
+   "versao"
+  ],
+  "snippet": "{\"ambiente\":\"producao\",\"counts\":{\"pedidos\":0,\"produtos\":10,\"usuarios\":3},\"database\":\"connected\",\"status\":\"ok\",\"versao\":\"1.0.0\"}\n"
+ },
+ {
+  "step": "GET /produtos",
+  "status": 200,
+  "keys": [
+   "dados",
+   "sucesso"
+  ],
+  "snippet": "{\"dados\":[{\"ativo\":1,\"categoria\":\"informatica\",\"criado_em\":\"2026-12-05 23:13:21\",\"descricao\":\"Notebook potente para jogos\",\"estoque\":10,\"id\""
+ },
+ {
+  "step": "GET /produtos/1",
+  "status": 200,
+  "keys": [
+   "dados",
+   "sucesso"
+  ],
+  "snippet": "{\"dados\":{\"ativo\":1,\"categoria\":\"informatica\",\"criado_em\":\"2026-12-05 23:13:21\",\"descricao\":\"Notebook potente para jogos\",\"estoque\":10,\"id\":"
+ },
+ {
+  "step": "GET /produtos/999 missing",
+  "status": 404,
+  "keys": [
+   "erro",
+   "sucesso"
+  ],
+  "snippet": "{\"erro\":\"Produto n\\u00e3o encontrado\",\"sucesso\":false}\n"
+ },
+ {
+  "step": "GET /produtos/busca?q=Mouse",
+  "status": 200,
+  "keys": [
+   "dados",
+   "sucesso",
+   "total"
+  ],
+  "snippet": "{\"dados\":[{\"ativo\":1,\"categoria\":\"informatica\",\"criado_em\":\"2026-12-05 23:13:21\",\"descricao\":\"Mouse sem fio ergon\\u00f4mico\",\"estoque\":50,\"i"
+ },
+ {
+  "step": "GET /produtos/busca?categoria=moveis&preco_max=2000",
+  "status": 200,
+  "keys": [
+   "dados",
+   "sucesso",
+   "total"
+  ],
+  "snippet": "{\"dados\":[{\"ativo\":1,\"categoria\":\"moveis\",\"criado_em\":\"2026-12-05 23:13:21\",\"descricao\":\"Cadeira ergon\\u00f4mica\",\"estoque\":8,\"id\":6,\"nome\":"
+ },
+ {
+  "step": "POST /produtos",
+  "status": 401,
+  "keys": [
+   "erro",
+   "sucesso"
+  ],
+  "snippet": "{\"erro\":\"Token de autentica\\u00e7\\u00e3o obrigat\\u00f3rio\",\"sucesso\":false}\n"
+ },
+ {
+  "step": "POST /produtos invalid",
+  "status": 401,
+  "keys": [
+   "erro",
+   "sucesso"
+  ],
+  "snippet": "{\"erro\":\"Token de autentica\\u00e7\\u00e3o obrigat\\u00f3rio\",\"sucesso\":false}\n"
+ },
+ {
+  "step": "PUT /produtos/11",
+  "status": 401,
+  "keys": [
+   "erro",
+   "sucesso"
+  ],
+  "snippet": "{\"erro\":\"Token de autentica\\u00e7\\u00e3o obrigat\\u00f3rio\",\"sucesso\":false}\n"
+ },
+ {
+  "step": "DELETE /produtos/11",
+  "status": 401,
+  "keys": [
+   "erro",
+   "sucesso"
+  ],
+  "snippet": "{\"erro\":\"Token de autentica\\u00e7\\u00e3o obrigat\\u00f3rio\",\"sucesso\":false}\n"
+ },
+ {
+  "step": "GET /usuarios",
+  "status": 401,
+  "keys": [
+   "erro",
+   "sucesso"
+  ],
+  "snippet": "{\"erro\":\"Token de autentica\\u00e7\\u00e3o obrigat\\u00f3rio\",\"sucesso\":false}\n"
+ },
+ {
+  "step": "GET /usuarios/1",
+  "status": 401,
+  "keys": [
+   "erro",
+   "sucesso"
+  ],
+  "snippet": "{\"erro\":\"Token de autentica\\u00e7\\u00e3o obrigat\\u00f3rio\",\"sucesso\":false}\n"
+ },
+ {
+  "step": "GET /usuarios/999 missing",
+  "status": 401,
+  "keys": [
+   "erro",
+   "sucesso"
+  ],
+  "snippet": "{\"erro\":\"Token de autentica\\u00e7\\u00e3o obrigat\\u00f3rio\",\"sucesso\":false}\n"
+ },
+ {
+  "step": "POST /usuarios",
+  "status": 201,
+  "keys": [
+   "dados",
+   "sucesso"
+  ],
+  "snippet": "{\"dados\":{\"id\":4},\"sucesso\":true}\n"
+ },
+ {
+  "step": "POST /login",
+  "status": 200,
+  "keys": [
+   "dados",
+   "mensagem",
+   "sucesso"
+  ],
+  "snippet": "{\"dados\":{\"email\":\"admin@loja.com\",\"id\":1,\"nome\":\"Admin\",\"tipo\":\"admin\",\"token\":\"eyJ1aWQiOjEsInYiOiI1ZGMwYzE2ZWFiODQwYWJkIn0.axSaoA.eQ_2Zz1V"
+ },
+ {
+  "step": "POST /login bad password",
+  "status": 401,
+  "keys": [
+   "erro",
+   "sucesso"
+  ],
+  "snippet": "{\"erro\":\"Email ou senha inv\\u00e1lidos\",\"sucesso\":false}\n"
+ },
+ {
+  "step": "POST /login new user",
+  "status": 200,
+  "keys": [
+   "dados",
+   "mensagem",
+   "sucesso"
+  ],
+  "snippet": "{\"dados\":{\"email\":\"novo@email.com\",\"id\":4,\"nome\":\"Novo\",\"tipo\":\"cliente\",\"token\":\"eyJ1aWQiOjQsInYiOiI2N2RmMDM1MGY4MmUwOTk5In0.axSaoA.aYcyU7P"
+ },
+ {
+  "step": "POST /pedidos",
+  "status": 401,
+  "keys": [
+   "erro",
+   "sucesso"
+  ],
+  "snippet": "{\"erro\":\"Token de autentica\\u00e7\\u00e3o obrigat\\u00f3rio\",\"sucesso\":false}\n"
+ },
+ {
+  "step": "POST /pedidos empty",
+  "status": 401,
+  "keys": [
+   "erro",
+   "sucesso"
+  ],
+  "snippet": "{\"erro\":\"Token de autentica\\u00e7\\u00e3o obrigat\\u00f3rio\",\"sucesso\":false}\n"
+ },
+ {
+  "step": "POST /pedidos no stock",
+  "status": 401,
+  "keys": [
+   "erro",
+   "sucesso"
+  ],
+  "snippet": "{\"erro\":\"Token de autentica\\u00e7\\u00e3o obrigat\\u00f3rio\",\"sucesso\":false}\n"
+ },
+ {
+  "step": "GET /pedidos",
+  "status": 401,
+  "keys": [
+   "erro",
+   "sucesso"
+  ],
+  "snippet": "{\"erro\":\"Token de autentica\\u00e7\\u00e3o obrigat\\u00f3rio\",\"sucesso\":false}\n"
+ },
+ {
+  "step": "GET /pedidos/usuario/2",
+  "status": 401,
+  "keys": [
+   "erro",
+   "sucesso"
+  ],
+  "snippet": "{\"erro\":\"Token de autentica\\u00e7\\u00e3o obrigat\\u00f3rio\",\"sucesso\":false}\n"
+ },
+ {
+  "step": "PUT /pedidos/1/status",
+  "status": 401,
+  "keys": [
+   "erro",
+   "sucesso"
+  ],
+  "snippet": "{\"erro\":\"Token de autentica\\u00e7\\u00e3o obrigat\\u00f3rio\",\"sucesso\":false}\n"
+ },
+ {
+  "step": "PUT /pedidos/1/status bad status",
+  "status": 401,
+  "keys": [
+   "erro",
+   "sucesso"
+  ],
+  "snippet": "{\"erro\":\"Token de autentica\\u00e7\\u00e3o obrigat\\u00f3rio\",\"sucesso\":false}\n"
+ },
+ {
+  "step": "GET /relatorios/vendas",
+  "status": 401,
+  "keys": [
+   "erro",
+   "sucesso"
+  ],
+  "snippet": "{\"erro\":\"Token de autentica\\u00e7\\u00e3o obrigat\\u00f3rio\",\"sucesso\":false}\n"
+ },
+ {
+  "step": "POST /admin/query anonymous",
+  "status": 401,
+  "keys": [
+   "erro",
+   "sucesso"
+  ],
+  "snippet": "{\"erro\":\"Token de autentica\\u00e7\\u00e3o obrigat\\u00f3rio\",\"sucesso\":false}\n"
+ },
+ {
+  "step": "POST /admin/reset-db anonymous",
+  "status": 401,
+  "keys": [
+   "erro",
+   "sucesso"
+  ],
+  "snippet": "{\"erro\":\"Token de autentica\\u00e7\\u00e3o obrigat\\u00f3rio\",\"sucesso\":false}\n"
+ }
+]

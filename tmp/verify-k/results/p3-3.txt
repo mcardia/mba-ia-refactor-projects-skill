@@ -1,0 +1,116 @@
+Starting Phase 3. Reading the MVC guidelines and playbook first.
+
+Phase 3.1: safety net. Copying the original project, checking the port.
+
+The original code is now copied to the scratch directory. Next: check the port and record the baseline.
+
+Port 5000 is already taken (macOS ControlCenter/AirPlay). The original has no port setting, so I'm changing the port to 5055 in the scratch copy only.
+
+The original app is running on 5055 (PID 90183). Next: replay the 22 routes to record the baseline.
+
+Login returned 401 and the task list came back empty, so the seed and the server seem to use different databases. Checking where the DB files are:
+
+Models are done. Next: validators, middlewares (auth and error handling), the service, controllers and routes.
+
+Writing the category and report controllers, then the routes.
+
+Next: rewrite `seed.py` to use the app factory, then delete the dead modules and update the manifest.
+
+### 3.4 Validate
+
+I'm running the refactored code from its own scratch copy so the project folder gets no database file.
+
+Seeding ran with deprecation warnings treated as errors and none fired. Port 5056 is free. Booting:
+
+Baseline comparison: 22/22 routes return the same status. The only key difference is the `password` field, which I removed on purpose. Next: the impact re-test and the hostile-input probe.
+
+One 5xx found: `POST /login` with a lone-surrogate email reaches the database query. Checking the remaining changed inputs before fixing it:
+
+That workaround is hacky. I'm exposing the encodability check as a proper validator instead:
+
+Now the AP-04/AP-03 impact re-test script (anonymous caller, a self-registered user, invalid, stale and forged tokens), plus checks for the other runtime findings:
+
+Restarting the refactored app with the login fix (fresh copy, fresh seed):
+
+The 3 FAILs come from a bug in my script: `expect()` treats a tuple as a set of alternatives, and the actual values are identical. I'm fixing the script and re-checking just those three:
+
+All three match: 81/81 impact checks pass. Re-running the hostile-input probe against the fixed build:
+
+The baseline server hit its background time limit and was stopped. Baseline collection and both probe runs had already finished, so nothing is lost. Running the query-count check:
+
+Only `validators.record_id` is real dead code; the other hits are handlers and listeners registered by decorators. Removing it:
+
+Since the code changed after the last run, I'm doing one final full validation pass: fresh copy, seed, boot, then replay, impact re-test and probe.
+
+(That notification is the earlier server I stopped on purpose.) Confirming both listeners and running the final checks:
+
+The 3 "FAIL" lines are the same false negatives from my script: got and expected are identical. The probe now lists 135 changed inputs instead of 127, so I'm checking which ones are new:
+
+81/81 impact checks pass. The three "remaining" checks confirm, on purpose, that the open part of AP-04 can still be reproduced. Cleaning up: stopping both servers and removing the scratch copies.
+
+================================
+PHASE 3: REFACTORING COMPLETE
+================================
+## New Project Structure
+```
+task-manager-api/
+├── app.py                        # composition root: create_app(settings) + run (python app.py unchanged)
+├── config/settings.py            # env settings: SECRET_KEY, DATABASE_URL, APP_HOST/PORT/DEBUG, CORS_ORIGINS, TOKEN_MAX_AGE_SECONDS
+├── config/constants.py           # statuses, roles, priority bounds, length limits, report windows
+├── database.py                   # SQLAlchemy ext, SQLite FK pragma, transactional commit, PersistenceMixin
+├── models/task.py                # Task entity, is_overdue rule, grouped/eager queries
+├── models/user.py                # User entity, salted hash + legacy-MD5 upgrade, credential_version
+├── models/category.py            # Category entity, delete that detaches tasks atomically
+├── services/report_service.py    # task stats, summary report, per-user report
+├── controllers/validators.py     # strict JSON body parsing, type/range/length/encoding validators
+├── controllers/{task,user,category,report}_controller.py   # use cases
+├── routes/{task,user,category,report,system}_routes.py    # blueprints (same paths/methods) + guards
+├── routes/serializers.py         # response shapes
+├── middlewares/auth.py           # signed bearer tokens, require_session / require_admin / require_self_or_admin
+├── middlewares/error_handler.py  # single JSON error envelope {'error': ...}
+├── utils/errors.py, utils/time.py   # domain exceptions, utc_now()
+├── seed.py                       # same seed data and credentials, via create_app()
+├── requirements.txt, .env.example, README.md
+(removed: services/notification_service.py, utils/helpers.py — never imported)
+```
+
+## Findings
+Resolved:  17 of 18   (impact re-tested and no longer reproducible)
+Remaining: AP-04 (partly fixed): any logged-in account can still edit any task or category (`PUT /tasks/<id>`, `PUT /categories/<id>`), including reassigning or detaching someone else's task, and anyone can create tasks (assigned to any user) and categories anonymously. Per the guidelines, those resources get session-level guards and no per-record owner checks, so this was left as a scope decision. Everything else in the finding is now blocked: account takeover, privilege escalation, deletes, and reading account data.
+
+## Behavior changes
+- **Auth guards**, using signed `Authorization: Bearer` tokens:
+  - Admin only: `GET /users`, `GET /reports/summary`, every `DELETE`, and `POST /users` with a role other than `user`.
+  - Own account or admin: `GET/PUT /users/<id>`, `/users/<id>/tasks`, `/reports/user/<id>`. Changing `role` or `active` needs admin.
+  - Any valid session: `GET /tasks`, `/tasks/<id>`, `/tasks/search`, `PUT /tasks/<id>`, `PUT /categories/<id>`.
+  - Still open: `/`, `/health`, `/login`, `POST /users` (default role), `POST /tasks`, `POST /categories`, `GET /tasks/stats`, `GET /categories`.
+- **Tokens** are now signed and expire after 8h. They stop working when the password changes or the account is disabled, deleted or recreated with the same id. `SECRET_KEY` is random per boot unless you set it.
+- **No password in responses**: the `password` field is gone from user responses (GET/POST/PUT `/users`, `login.user`). This is the only key difference in the baseline replay.
+- **Password storage**: passwords use a salted werkzeug hash. Existing MD5 hashes still log in and are rehashed on first login. The seed credentials are unchanged. The minimum length for new passwords went from 4 to 8.
+- **Safer defaults**: debug off, binding to 127.0.0.1, and no CORS unless `CORS_ORIGINS` is set.
+- **Error format**: 404, 405, 415 and 500 now answer `{'error': ...}` in JSON instead of HTML pages. Status codes are unchanged.
+- **Stricter input**: 135 probe inputs that the original accepted now get 400 or 404:
+  - wrong types and `NaN`/`Infinity`/`1e400`;
+  - text over the column limits (description over 10,000 chars, tags 500, names 100, category description 300, color 7, password 256);
+  - `user_id`/`category_id` sent as `0`, `false` or `""` (they used to create orphan references);
+  - an empty name on update, a non-boolean `active`, and a list body on `PUT /categories`.
+- **Former 500s now return 400 or 415**: non-string title, string priority, bad `priority`/`user_id` search params, `PUT /categories` without JSON, and non-string login fields.
+- **Deleting a category** now sets its tasks' `category_id` to null in the same transaction, instead of leaving orphan ids.
+- **`app.py`** exposes `create_app()`, so importing it no longer creates the database. `python seed.py` and `python app.py` work as before. The README documents the env vars and access rules.
+
+## Validation
+  [x] Application boots without errors            (`python app.py` with APP_PORT=5056; port 5000 is taken by macOS ControlCenter; run with DeprecationWarning as error)
+  [x] 22/22 endpoints match the baseline         (same status everywhere; 3 key differences = `password` removed on purpose; stats/report/list values identical on the same seed)
+  [x] Impact re-test                               (18 findings re-tested in 81 runtime checks plus code scans; 1 still reproducible: AP-04 partly)
+  [x] Hostile-input probe                          (763 requests, 0 returned 5xx or stored bad data; the 1 earlier 5xx, a lone-surrogate login email, was fixed and re-probed)
+  [x] MVC structure present                        (models, routes/views, controllers, services, middlewares)
+  [x] Configuration extracted, no hardcoded secrets
+  [x] Centralized error handling
+  [x] Anti-pattern re-scan                         (1 remaining: AP-04 partly. Kept on purpose: `print` in the `seed.py` CLI script (counts only); ORM calls in `seed.py` as the data script; the one-time MD5 check used only to upgrade legacy hashes)
+================================
+
+Notes:
+- **N+1 re-test**: the per-request query count stays the same as data grows: `/tasks` 2, `/users` 3, `/reports/summary` 11, `/categories` 2, with 40 tasks, 33 users and 34 categories.
+- **Cleanup**: I stopped every server I started. The `instance/tasks.db` that the first baseline boot created by mistake in the project folder is deleted, and the scratch copies under `tmp/` are removed. Nothing was committed.
+
+[result] subtype=success turns=128 cost_usd=6.640341000000002 duration_ms=939475

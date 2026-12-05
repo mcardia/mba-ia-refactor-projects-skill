@@ -1,0 +1,39 @@
+2026-12-05 20:13:21,618 INFO __main__: Servidor iniciado em http://127.0.0.1:5411
+ * Serving Flask app 'app'
+ * Debug mode: off
+2026-12-05 20:13:21,629 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5411
+2026-12-05 20:13:21,629 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2026-12-05 20:13:36,068 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "GET / HTTP/1.1" 200 -
+2026-12-05 20:13:36,069 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "GET /health HTTP/1.1" 200 -
+2026-12-05 20:13:36,070 INFO controllers.produto_controller: Listando 10 produtos
+2026-12-05 20:13:36,070 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "GET /produtos HTTP/1.1" 200 -
+2026-12-05 20:13:36,071 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "GET /produtos/1 HTTP/1.1" 200 -
+2026-12-05 20:13:36,072 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[33mGET /produtos/999 HTTP/1.1[0m" 404 -
+2026-12-05 20:13:36,073 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "GET /produtos/busca?q=Mouse HTTP/1.1" 200 -
+2026-12-05 20:13:36,074 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "GET /produtos/busca?categoria=moveis&preco_max=2000 HTTP/1.1" 200 -
+2026-12-05 20:13:36,074 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mPOST /produtos HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,075 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mPOST /produtos HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,075 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mPUT /produtos/11 HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,076 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mDELETE /produtos/11 HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,077 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,077 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mGET /usuarios/1 HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,078 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mGET /usuarios/999 HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,127 INFO controllers.usuario_controller: Usuário criado: id 4
+2026-12-05 20:13:36,127 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[35m[1mPOST /usuarios HTTP/1.1[0m" 201 -
+2026-12-05 20:13:36,174 INFO controllers.usuario_controller: Login bem-sucedido: id 1
+2026-12-05 20:13:36,175 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:13:36,223 INFO controllers.usuario_controller: Login falhou
+2026-12-05 20:13:36,223 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,271 INFO controllers.usuario_controller: Login bem-sucedido: id 4
+2026-12-05 20:13:36,272 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:13:36,272 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mPOST /pedidos HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,273 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mPOST /pedidos HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,273 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mPOST /pedidos HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,274 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mGET /pedidos HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,274 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mGET /pedidos/usuario/2 HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,275 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,275 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,276 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mGET /relatorios/vendas HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,277 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mPOST /admin/query HTTP/1.1[0m" 401 -
+2026-12-05 20:13:36,277 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:13:36] "[31m[1mPOST /admin/reset-db HTTP/1.1[0m" 401 -

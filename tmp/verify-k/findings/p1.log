@@ -1,0 +1,876 @@
+2026-12-05 20:10:36,925 INFO __main__: Servidor iniciado em http://127.0.0.1:5401
+ * Serving Flask app 'app'
+ * Debug mode: off
+2026-12-05 20:10:36,933 INFO werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5401
+2026-12-05 20:10:36,933 INFO werkzeug: [33mPress CTRL+C to quit[0m
+2026-12-05 20:10:38,675 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:10:38] "GET /health HTTP/1.1" 200 -
+2026-12-05 20:11:38,820 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,820 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mGET /usuarios/1 HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,821 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mGET /pedidos HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,821 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mGET /pedidos/usuario/1 HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,821 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,822 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mGET /relatorios/vendas HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,822 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mPOST /admin/reset-db HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,822 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mPOST /admin/query HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,823 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mPOST /produtos HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,823 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mPUT /produtos/1 HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,824 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mDELETE /produtos/1 HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,824 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mPOST /pedidos HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,825 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "GET /health HTTP/1.1" 200 -
+2026-12-05 20:11:38,825 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "GET / HTTP/1.1" 200 -
+2026-12-05 20:11:38,826 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,826 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,826 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,827 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,827 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,827 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,828 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,874 INFO controllers.usuario_controller: Login falhou
+2026-12-05 20:11:38,874 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,875 INFO controllers.usuario_controller: Login falhou
+2026-12-05 20:11:38,875 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2026-12-05 20:11:38,876 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "GET /produtos/busca?q='%20UNION%20SELECT%201,2,3,4,5,6,7,8-- HTTP/1.1" 200 -
+2026-12-05 20:11:38,876 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "GET /produtos/busca?categoria='%20OR%201=1-- HTTP/1.1" 200 -
+2026-12-05 20:11:38,920 INFO controllers.usuario_controller: Login bem-sucedido: id 1
+2026-12-05 20:11:38,921 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:38,965 INFO controllers.usuario_controller: Login bem-sucedido: id 2
+2026-12-05 20:11:38,966 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:38,966 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mGET /usuarios HTTP/1.1[0m" 403 -
+2026-12-05 20:11:38,967 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mGET /usuarios/1 HTTP/1.1[0m" 403 -
+2026-12-05 20:11:38,967 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "GET /usuarios/2 HTTP/1.1" 200 -
+2026-12-05 20:11:38,968 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mGET /pedidos HTTP/1.1[0m" 403 -
+2026-12-05 20:11:38,968 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mGET /pedidos/usuario/1 HTTP/1.1[0m" 403 -
+2026-12-05 20:11:38,969 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 403 -
+2026-12-05 20:11:38,969 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mGET /relatorios/vendas HTTP/1.1[0m" 403 -
+2026-12-05 20:11:38,969 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mPOST /admin/reset-db HTTP/1.1[0m" 403 -
+2026-12-05 20:11:38,970 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mPOST /admin/query HTTP/1.1[0m" 403 -
+2026-12-05 20:11:38,970 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mPOST /produtos HTTP/1.1[0m" 403 -
+2026-12-05 20:11:38,971 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mPUT /produtos/1 HTTP/1.1[0m" 403 -
+2026-12-05 20:11:38,971 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mDELETE /produtos/1 HTTP/1.1[0m" 403 -
+2026-12-05 20:11:38,971 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mPOST /pedidos HTTP/1.1[0m" 403 -
+2026-12-05 20:11:38,972 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:38] "[31m[1mPOST /pedidos HTTP/1.1[0m" 403 -
+2026-12-05 20:11:39,019 INFO controllers.usuario_controller: Usuário criado: id 4
+2026-12-05 20:11:39,020 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[35m[1mPOST /usuarios HTTP/1.1[0m" 201 -
+2026-12-05 20:11:39,069 INFO controllers.usuario_controller: Login bem-sucedido: id 4
+2026-12-05 20:11:39,069 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:39,070 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mGET /usuarios HTTP/1.1[0m" 403 -
+2026-12-05 20:11:39,119 INFO controllers.usuario_controller: Usuário criado: id 5
+2026-12-05 20:11:39,119 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[35m[1mPOST /usuarios HTTP/1.1[0m" 201 -
+2026-12-05 20:11:39,210 INFO controllers.usuario_controller: Login bem-sucedido: id 5
+2026-12-05 20:11:39,210 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:39,211 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mGET /usuarios HTTP/1.1[0m" 403 -
+2026-12-05 20:11:39,256 INFO controllers.usuario_controller: Login bem-sucedido: id 1
+2026-12-05 20:11:39,257 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:39,258 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "GET /usuarios HTTP/1.1" 200 -
+2026-12-05 20:11:39,258 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "POST /admin/query HTTP/1.1" 200 -
+2026-12-05 20:11:39,259 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "POST /admin/query HTTP/1.1" 200 -
+2026-12-05 20:11:39,260 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "POST /admin/query HTTP/1.1" 200 -
+2026-12-05 20:11:39,260 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /admin/query HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,261 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /admin/query HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,262 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /admin/query HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,262 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /admin/query HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,263 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /admin/query HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,263 ERROR middlewares.error_handler: Erro inesperado
+Traceback (most recent call last):
+  File "./code-smells-project/.venv/lib/python3.15/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "./code-smells-project/.venv/lib/python3.15/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "./code-smells-project/middlewares/auth.py", line 71, in wrapper
+    return view(*args, **kwargs)
+  File "./code-smells-project/controllers/sistema_controller.py", line 55, in executar_query
+    return jsonify({"dados": resultado, "sucesso": True}), 200
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./code-smells-project/.venv/lib/python3.15/site-packages/flask/json/__init__.py", line 170, in jsonify
+    return current_app.json.response(*args, **kwargs)  # type: ignore[return-value]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "./code-smells-project/.venv/lib/python3.15/site-packages/flask/json/provider.py", line 214, in response
+    f"{self.dumps(obj, **dump_args)}\n", mimetype=self.mimetype
+       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "./code-smells-project/.venv/lib/python3.15/site-packages/flask/json/provider.py", line 179, in dumps
+    return json.dumps(obj, **kwargs)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/__init__.py", line 241, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "./code-smells-project/.venv/lib/python3.15/site-packages/flask/json/provider.py", line 121, in _default
+    raise TypeError(f"Object of type {type(o).__name__} is not JSON serializable")
+TypeError: Object of type bytes is not JSON serializable
+when serializing dict item 'b'
+when serializing list item 0
+when serializing dict item 'dados'
+2026-12-05 20:11:39,275 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[35m[1mPOST /admin/query HTTP/1.1[0m" 500 -
+2026-12-05 20:11:39,275 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /admin/query HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,276 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "POST /admin/query HTTP/1.1" 200 -
+2026-12-05 20:11:39,277 INFO controllers.produto_controller: Produto criado com ID: 11
+2026-12-05 20:11:39,277 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[35m[1mPOST /produtos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:39,277 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "PUT /produtos/2 HTTP/1.1" 200 -
+2026-12-05 20:11:39,278 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,278 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,279 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,280 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,280 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,281 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,281 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,282 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,282 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,282 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,283 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,283 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,284 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,284 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,285 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,285 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,286 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,286 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,287 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,287 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,288 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,288 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,289 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,289 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,289 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,290 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,290 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,291 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,291 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,292 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,292 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,293 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,293 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,293 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,294 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,294 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,295 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,295 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,296 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,296 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,296 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,297 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,297 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,298 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,298 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,298 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,299 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,299 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,300 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,300 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,300 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,301 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,301 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,302 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,302 INFO controllers.produto_controller: Produto criado com ID: 12
+2026-12-05 20:11:39,302 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[35m[1mPOST /produtos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:39,303 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "PUT /produtos/2 HTTP/1.1" 200 -
+2026-12-05 20:11:39,304 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,304 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,304 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,305 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,305 INFO controllers.produto_controller: Produto criado com ID: 13
+2026-12-05 20:11:39,305 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[35m[1mPOST /produtos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:39,306 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "PUT /produtos/2 HTTP/1.1" 200 -
+2026-12-05 20:11:39,306 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,307 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,307 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,308 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,308 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,308 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,309 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,309 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,310 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,310 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,310 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,311 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,311 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,312 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,312 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,313 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,313 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,313 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,314 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,314 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,315 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,315 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,316 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,316 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,316 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,317 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,317 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,318 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,318 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,318 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,319 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,319 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,320 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,320 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,320 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,321 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,321 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,321 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,322 INFO controllers.produto_controller: Produto criado com ID: 14
+2026-12-05 20:11:39,322 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[35m[1mPOST /produtos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:39,323 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "PUT /produtos/2 HTTP/1.1" 200 -
+2026-12-05 20:11:39,323 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,324 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,324 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,325 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,325 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,325 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,326 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,326 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,327 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,327 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,327 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,328 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,328 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,329 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,329 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,329 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,330 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,330 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,331 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,331 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,331 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,332 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,332 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,332 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,333 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,333 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,333 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,334 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,334 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,335 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,335 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,336 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,336 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,336 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,337 INFO controllers.produto_controller: Produto criado com ID: 15
+2026-12-05 20:11:39,337 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[35m[1mPOST /produtos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:39,338 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "PUT /produtos/2 HTTP/1.1" 200 -
+2026-12-05 20:11:39,338 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,338 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,339 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,339 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,340 INFO controllers.produto_controller: Produto criado com ID: 16
+2026-12-05 20:11:39,340 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[35m[1mPOST /produtos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:39,341 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "PUT /produtos/2 HTTP/1.1" 200 -
+2026-12-05 20:11:39,341 INFO controllers.produto_controller: Produto criado com ID: 17
+2026-12-05 20:11:39,341 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[35m[1mPOST /produtos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:39,342 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "PUT /produtos/2 HTTP/1.1" 200 -
+2026-12-05 20:11:39,342 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,343 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,343 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,343 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,344 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,344 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,344 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,345 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,345 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,346 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,346 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,347 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,347 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,348 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,348 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,348 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,349 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,349 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,349 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,350 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,350 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,351 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,351 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,351 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,352 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,352 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,353 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,353 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,353 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,354 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,354 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,354 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,355 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,355 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,356 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,356 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,357 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,357 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,357 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,358 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,358 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,359 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,359 INFO controllers.produto_controller: Produto criado com ID: 18
+2026-12-05 20:11:39,359 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[35m[1mPOST /produtos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:39,360 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "PUT /produtos/2 HTTP/1.1" 200 -
+2026-12-05 20:11:39,360 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,361 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,361 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,362 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,362 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,362 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,363 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,363 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,363 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,364 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,364 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,365 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,365 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,365 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,366 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,366 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,367 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,367 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,368 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,368 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,368 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,369 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,369 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,370 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,370 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,370 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,371 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,371 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,372 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,372 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,372 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,373 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,373 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,374 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,374 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,374 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,375 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,375 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,376 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,376 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,377 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 413 -
+2026-12-05 20:11:39,378 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,378 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,378 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,379 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,379 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,380 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,380 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /admin/query HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,381 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,381 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,381 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,382 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,382 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,383 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,383 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /admin/query HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,384 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,384 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,384 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,384 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,385 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,385 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,386 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /admin/query HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,386 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,386 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,387 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,387 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,387 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,388 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,388 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /admin/query HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,389 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,389 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,389 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,390 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,390 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,390 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,391 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /admin/query HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,391 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,392 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,392 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,392 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,393 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,393 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,393 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /admin/query HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,394 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,394 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,394 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,395 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,395 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,396 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,396 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /admin/query HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,396 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,397 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,397 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,397 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,398 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,398 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,398 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /admin/query HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,402 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,405 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,408 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,411 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,415 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,418 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,421 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /admin/query HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,422 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /produtos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,423 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,423 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,424 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,424 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,425 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,425 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /admin/query HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,470 INFO controllers.usuario_controller: Login bem-sucedido: id 1
+2026-12-05 20:11:39,470 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:39,516 INFO controllers.usuario_controller: Usuário criado: id 6
+2026-12-05 20:11:39,516 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[35m[1mPOST /usuarios HTTP/1.1[0m" 201 -
+2026-12-05 20:11:39,560 INFO controllers.usuario_controller: Login bem-sucedido: id 6
+2026-12-05 20:11:39,560 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:39,561 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,605 INFO controllers.usuario_controller: Login bem-sucedido: id 6
+2026-12-05 20:11:39,605 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:39,606 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,650 INFO controllers.usuario_controller: Login bem-sucedido: id 6
+2026-12-05 20:11:39,651 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:39,651 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,696 INFO controllers.usuario_controller: Login bem-sucedido: id 6
+2026-12-05 20:11:39,697 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:39,697 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,742 INFO controllers.usuario_controller: Login bem-sucedido: id 6
+2026-12-05 20:11:39,742 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:39,743 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,787 INFO controllers.usuario_controller: Login bem-sucedido: id 6
+2026-12-05 20:11:39,787 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:39,788 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,833 INFO controllers.usuario_controller: Login bem-sucedido: id 6
+2026-12-05 20:11:39,834 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:39,834 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,879 INFO controllers.usuario_controller: Login bem-sucedido: id 6
+2026-12-05 20:11:39,879 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:39,879 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,925 INFO controllers.usuario_controller: Login bem-sucedido: id 6
+2026-12-05 20:11:39,925 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:39,926 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:39,970 INFO controllers.usuario_controller: Login bem-sucedido: id 6
+2026-12-05 20:11:39,971 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:39,971 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:39] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,017 INFO controllers.usuario_controller: Login bem-sucedido: id 6
+2026-12-05 20:11:40,018 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:40,018 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,068 INFO controllers.usuario_controller: Login bem-sucedido: id 6
+2026-12-05 20:11:40,068 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:40,069 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,115 INFO controllers.usuario_controller: Login bem-sucedido: id 6
+2026-12-05 20:11:40,116 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:40,116 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,162 INFO controllers.usuario_controller: Login bem-sucedido: id 6
+2026-12-05 20:11:40,162 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:40,163 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,209 INFO controllers.usuario_controller: Login bem-sucedido: id 6
+2026-12-05 20:11:40,209 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:40,255 INFO controllers.usuario_controller: Usuário criado: id 7
+2026-12-05 20:11:40,256 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[35m[1mPOST /usuarios HTTP/1.1[0m" 201 -
+2026-12-05 20:11:40,301 INFO controllers.usuario_controller: Login bem-sucedido: id 6
+2026-12-05 20:11:40,302 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:40,348 INFO controllers.usuario_controller: Usuário criado: id 8
+2026-12-05 20:11:40,348 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[35m[1mPOST /usuarios HTTP/1.1[0m" 201 -
+2026-12-05 20:11:40,394 INFO controllers.usuario_controller: Login bem-sucedido: id 6
+2026-12-05 20:11:40,394 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:40,394 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,440 INFO controllers.usuario_controller: Login bem-sucedido: id 6
+2026-12-05 20:11:40,441 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:40,441 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,442 INFO controllers.usuario_controller: Login falhou
+2026-12-05 20:11:40,442 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2026-12-05 20:11:40,443 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,443 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,443 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,444 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,444 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,444 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,445 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,445 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,445 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,446 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,446 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,447 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,447 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,447 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,448 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,448 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,448 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,449 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,449 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,449 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,450 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,450 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,450 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,451 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,451 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,451 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,451 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,452 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,452 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,452 INFO controllers.usuario_controller: Login falhou
+2026-12-05 20:11:40,452 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2026-12-05 20:11:40,453 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,453 INFO controllers.usuario_controller: Login falhou
+2026-12-05 20:11:40,453 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2026-12-05 20:11:40,453 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,454 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,499 INFO controllers.usuario_controller: Usuário criado: id 9
+2026-12-05 20:11:40,499 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[35m[1mPOST /usuarios HTTP/1.1[0m" 201 -
+2026-12-05 20:11:40,681 INFO controllers.usuario_controller: Login bem-sucedido: id 9
+2026-12-05 20:11:40,681 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:40,682 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,682 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,683 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,683 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,683 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,684 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,684 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,684 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,685 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,685 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,685 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,686 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,686 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,686 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,686 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,687 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,687 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,687 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,688 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,688 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,688 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,688 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,689 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,689 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,689 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,690 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,690 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,690 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:40,736 INFO controllers.usuario_controller: Usuário criado: id 10
+2026-12-05 20:11:40,736 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "[35m[1mPOST /usuarios HTTP/1.1[0m" 201 -
+2026-12-05 20:11:40,958 INFO controllers.usuario_controller: Login bem-sucedido: id 10
+2026-12-05 20:11:40,958 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:40] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:41,006 INFO controllers.usuario_controller: Usuário criado: id 11
+2026-12-05 20:11:41,006 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /usuarios HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,284 INFO controllers.usuario_controller: Login bem-sucedido: id 11
+2026-12-05 20:11:41,284 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:11:41,285 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /usuarios HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,285 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,286 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,286 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,287 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,287 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,288 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,288 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,289 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,289 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,289 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,290 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,290 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,291 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,291 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,291 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,292 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,292 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,293 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,293 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,293 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,294 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,294 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,295 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,295 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,295 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,296 INFO services.notification_service: Notificação email: pedido 1 criado para usuário 1
+2026-12-05 20:11:41,297 INFO services.notification_service: Notificação sms: pedido 1 criado para usuário 1
+2026-12-05 20:11:41,297 INFO services.notification_service: Notificação push: pedido 1 criado para usuário 1
+2026-12-05 20:11:41,297 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,297 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,297 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,298 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,298 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,299 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,299 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,299 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,300 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,300 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,301 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,301 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,301 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,302 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,302 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,303 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,303 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,303 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,304 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,304 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,305 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,305 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,305 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,306 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,306 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,307 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,307 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,308 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,308 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,309 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,309 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,309 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,310 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,310 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,311 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,311 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,311 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,312 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,312 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,313 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,313 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,314 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,314 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,314 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,315 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,315 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,316 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,316 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,316 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,317 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,317 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,318 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,318 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,319 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,319 INFO services.notification_service: Notificação email: pedido 2 criado para usuário 1
+2026-12-05 20:11:41,319 INFO services.notification_service: Notificação sms: pedido 2 criado para usuário 1
+2026-12-05 20:11:41,319 INFO services.notification_service: Notificação push: pedido 2 criado para usuário 1
+2026-12-05 20:11:41,319 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,320 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,320 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,321 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,321 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,321 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,322 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,322 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,322 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,323 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,323 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,324 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,324 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,324 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,325 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,325 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,325 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,326 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,326 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,326 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,327 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,327 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,327 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,328 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,328 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,329 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,329 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,330 INFO services.notification_service: Notificação email: pedido 3 criado para usuário 1
+2026-12-05 20:11:41,330 INFO services.notification_service: Notificação sms: pedido 3 criado para usuário 1
+2026-12-05 20:11:41,330 INFO services.notification_service: Notificação push: pedido 3 criado para usuário 1
+2026-12-05 20:11:41,330 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,330 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,330 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,331 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,331 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,332 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,332 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,333 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "GET /produtos/6 HTTP/1.1" 200 -
+2026-12-05 20:11:41,333 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,333 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,334 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,334 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,335 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,335 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,335 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,336 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,336 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,336 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,337 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,337 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,337 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,338 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,338 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,339 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,339 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,339 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,340 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,340 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,341 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,341 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,341 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/1/status HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,342 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[33mPUT /pedidos/99999/status HTTP/1.1[0m" 404 -
+2026-12-05 20:11:41,342 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[33mGET /produtos/abc HTTP/1.1[0m" 404 -
+2026-12-05 20:11:41,342 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[33mGET /produtos/-1 HTTP/1.1[0m" 404 -
+2026-12-05 20:11:41,343 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[33mGET /produtos/0 HTTP/1.1[0m" 404 -
+2026-12-05 20:11:41,343 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[33mGET /produtos/99999999999999999999999 HTTP/1.1[0m" 404 -
+2026-12-05 20:11:41,343 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[33mGET /produtos/9223372036854775807 HTTP/1.1[0m" 404 -
+2026-12-05 20:11:41,344 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[33mGET /produtos/9223372036854775808 HTTP/1.1[0m" 404 -
+2026-12-05 20:11:41,344 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[33mGET /produtos/1.5 HTTP/1.1[0m" 404 -
+2026-12-05 20:11:41,344 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[33mGET /produtos/NaN HTTP/1.1[0m" 404 -
+2026-12-05 20:11:41,344 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[33mGET /produtos/1e400 HTTP/1.1[0m" 404 -
+2026-12-05 20:11:41,345 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[33mGET /nope HTTP/1.1[0m" 404 -
+2026-12-05 20:11:41,345 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[33mGET /produtos/1/x HTTP/1.1[0m" 404 -
+2026-12-05 20:11:41,345 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[33mGET /usuarios/99999999999999999999999 HTTP/1.1[0m" 404 -
+2026-12-05 20:11:41,346 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[33mGET /pedidos/usuario/99999999999999999999 HTTP/1.1[0m" 404 -
+2026-12-05 20:11:41,346 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mGET /produtos/busca?preco_min=abc HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,346 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mGET /produtos/busca?preco_min=NaN HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,347 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mGET /produtos/busca?preco_max=Infinity HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,347 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mGET /produtos/busca?preco_min=1e400 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,347 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "GET /produtos/busca?preco_min= HTTP/1.1" 200 -
+2026-12-05 20:11:41,348 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "GET /produtos/busca?preco_min=-1&preco_max=1e30 HTTP/1.1" 200 -
+2026-12-05 20:11:41,349 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "GET /produtos/busca?q=%ED%A0%80 HTTP/1.1" 200 -
+2026-12-05 20:11:41,351 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "GET /produtos/busca?q=%FF HTTP/1.1" 200 -
+2026-12-05 20:11:41,352 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "GET /produtos/busca?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa HTTP/1.1" 200 -
+2026-12-05 20:11:41,353 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "GET /produtos/busca?categoria=%00 HTTP/1.1" 200 -
+2026-12-05 20:11:41,354 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "GET /produtos/busca?q=%00 HTTP/1.1" 200 -
+2026-12-05 20:11:41,354 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[33mGET /produtos/%00 HTTP/1.1[0m" 404 -
+2026-12-05 20:11:41,355 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[33mGET /%ED%A0%80 HTTP/1.1[0m" 404 -
+2026-12-05 20:11:41,355 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[33mGET /admin HTTP/1.1[0m" 404 -
+2026-12-05 20:11:41,355 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mGET /admin/query HTTP/1.1[0m" 405 -
+2026-12-05 20:11:41,356 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mDELETE /produtos HTTP/1.1[0m" 405 -
+2026-12-05 20:11:41,356 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPATCH /produtos/1 HTTP/1.1[0m" 405 -
+2026-12-05 20:11:41,356 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /health HTTP/1.1[0m" 405 -
+2026-12-05 20:11:41,357 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /login HTTP/1.1[0m" 405 -
+2026-12-05 20:11:41,357 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mDELETE /usuarios/1 HTTP/1.1[0m" 405 -
+2026-12-05 20:11:41,357 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "OPTIONS /produtos HTTP/1.1" 200 -
+2026-12-05 20:11:41,357 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[33mHEAD /nope HTTP/1.1[0m" 404 -
+2026-12-05 20:11:41,358 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mTRACE / HTTP/1.1[0m" 405 -
+2026-12-05 20:11:41,358 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[33mDELETE /produtos/99999 HTTP/1.1[0m" 404 -
+2026-12-05 20:11:41,359 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[33mPUT /produtos/99999 HTTP/1.1[0m" 404 -
+2026-12-05 20:11:41,359 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,360 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /produtos/2 HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,360 INFO services.notification_service: Notificação email: pedido 4 criado para usuário 2
+2026-12-05 20:11:41,360 INFO services.notification_service: Notificação sms: pedido 4 criado para usuário 2
+2026-12-05 20:11:41,360 INFO services.notification_service: Notificação push: pedido 4 criado para usuário 2
+2026-12-05 20:11:41,360 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,361 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "GET /produtos/3 HTTP/1.1" 200 -
+2026-12-05 20:11:41,361 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mDELETE /produtos/3 HTTP/1.1[0m" 409 -
+2026-12-05 20:11:41,362 INFO services.notification_service: Notificação: pedido 4 cancelado, estoque devolvido
+2026-12-05 20:11:41,362 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "PUT /pedidos/4/status HTTP/1.1" 200 -
+2026-12-05 20:11:41,362 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "PUT /pedidos/4/status HTTP/1.1" 200 -
+2026-12-05 20:11:41,363 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "GET /produtos/3 HTTP/1.1" 200 -
+2026-12-05 20:11:41,363 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPUT /pedidos/4/status HTTP/1.1[0m" 409 -
+2026-12-05 20:11:41,364 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,364 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,364 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "GET /pedidos/usuario/2 HTTP/1.1" 200 -
+2026-12-05 20:11:41,371 INFO services.notification_service: Notificação email: pedido 5 criado para usuário 2
+2026-12-05 20:11:41,371 INFO services.notification_service: Notificação sms: pedido 5 criado para usuário 2
+2026-12-05 20:11:41,371 INFO services.notification_service: Notificação push: pedido 5 criado para usuário 2
+2026-12-05 20:11:41,371 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,375 INFO services.notification_service: Notificação email: pedido 6 criado para usuário 2
+2026-12-05 20:11:41,375 INFO services.notification_service: Notificação sms: pedido 6 criado para usuário 2
+2026-12-05 20:11:41,375 INFO services.notification_service: Notificação push: pedido 6 criado para usuário 2
+2026-12-05 20:11:41,375 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,375 INFO services.notification_service: Notificação email: pedido 7 criado para usuário 2
+2026-12-05 20:11:41,375 INFO services.notification_service: Notificação sms: pedido 7 criado para usuário 2
+2026-12-05 20:11:41,375 INFO services.notification_service: Notificação push: pedido 7 criado para usuário 2
+2026-12-05 20:11:41,375 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,376 INFO services.notification_service: Notificação email: pedido 8 criado para usuário 2
+2026-12-05 20:11:41,376 INFO services.notification_service: Notificação sms: pedido 8 criado para usuário 2
+2026-12-05 20:11:41,376 INFO services.notification_service: Notificação push: pedido 8 criado para usuário 2
+2026-12-05 20:11:41,376 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,377 INFO services.notification_service: Notificação email: pedido 9 criado para usuário 2
+2026-12-05 20:11:41,377 INFO services.notification_service: Notificação sms: pedido 9 criado para usuário 2
+2026-12-05 20:11:41,377 INFO services.notification_service: Notificação push: pedido 9 criado para usuário 2
+2026-12-05 20:11:41,377 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,377 INFO services.notification_service: Notificação email: pedido 10 criado para usuário 2
+2026-12-05 20:11:41,377 INFO services.notification_service: Notificação sms: pedido 10 criado para usuário 2
+2026-12-05 20:11:41,377 INFO services.notification_service: Notificação push: pedido 10 criado para usuário 2
+2026-12-05 20:11:41,377 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,378 INFO services.notification_service: Notificação email: pedido 11 criado para usuário 2
+2026-12-05 20:11:41,378 INFO services.notification_service: Notificação sms: pedido 11 criado para usuário 2
+2026-12-05 20:11:41,378 INFO services.notification_service: Notificação push: pedido 11 criado para usuário 2
+2026-12-05 20:11:41,378 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,379 INFO services.notification_service: Notificação email: pedido 12 criado para usuário 2
+2026-12-05 20:11:41,379 INFO services.notification_service: Notificação sms: pedido 12 criado para usuário 2
+2026-12-05 20:11:41,379 INFO services.notification_service: Notificação push: pedido 12 criado para usuário 2
+2026-12-05 20:11:41,379 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,379 INFO services.notification_service: Notificação email: pedido 13 criado para usuário 2
+2026-12-05 20:11:41,379 INFO services.notification_service: Notificação sms: pedido 13 criado para usuário 2
+2026-12-05 20:11:41,379 INFO services.notification_service: Notificação push: pedido 13 criado para usuário 2
+2026-12-05 20:11:41,379 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,380 INFO services.notification_service: Notificação email: pedido 14 criado para usuário 2
+2026-12-05 20:11:41,380 INFO services.notification_service: Notificação sms: pedido 14 criado para usuário 2
+2026-12-05 20:11:41,380 INFO services.notification_service: Notificação push: pedido 14 criado para usuário 2
+2026-12-05 20:11:41,380 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,381 INFO services.notification_service: Notificação email: pedido 15 criado para usuário 2
+2026-12-05 20:11:41,381 INFO services.notification_service: Notificação sms: pedido 15 criado para usuário 2
+2026-12-05 20:11:41,381 INFO services.notification_service: Notificação push: pedido 15 criado para usuário 2
+2026-12-05 20:11:41,381 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,382 INFO services.notification_service: Notificação email: pedido 16 criado para usuário 2
+2026-12-05 20:11:41,382 INFO services.notification_service: Notificação sms: pedido 16 criado para usuário 2
+2026-12-05 20:11:41,382 INFO services.notification_service: Notificação push: pedido 16 criado para usuário 2
+2026-12-05 20:11:41,382 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,382 INFO services.notification_service: Notificação email: pedido 17 criado para usuário 2
+2026-12-05 20:11:41,383 INFO services.notification_service: Notificação sms: pedido 17 criado para usuário 2
+2026-12-05 20:11:41,383 INFO services.notification_service: Notificação push: pedido 17 criado para usuário 2
+2026-12-05 20:11:41,383 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,389 INFO services.notification_service: Notificação email: pedido 18 criado para usuário 2
+2026-12-05 20:11:41,389 INFO services.notification_service: Notificação sms: pedido 18 criado para usuário 2
+2026-12-05 20:11:41,389 INFO services.notification_service: Notificação push: pedido 18 criado para usuário 2
+2026-12-05 20:11:41,389 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,389 INFO services.notification_service: Notificação email: pedido 19 criado para usuário 2
+2026-12-05 20:11:41,389 INFO services.notification_service: Notificação sms: pedido 19 criado para usuário 2
+2026-12-05 20:11:41,389 INFO services.notification_service: Notificação push: pedido 19 criado para usuário 2
+2026-12-05 20:11:41,389 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,390 INFO services.notification_service: Notificação email: pedido 20 criado para usuário 2
+2026-12-05 20:11:41,390 INFO services.notification_service: Notificação sms: pedido 20 criado para usuário 2
+2026-12-05 20:11:41,390 INFO services.notification_service: Notificação push: pedido 20 criado para usuário 2
+2026-12-05 20:11:41,390 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,391 INFO services.notification_service: Notificação email: pedido 21 criado para usuário 2
+2026-12-05 20:11:41,391 INFO services.notification_service: Notificação sms: pedido 21 criado para usuário 2
+2026-12-05 20:11:41,391 INFO services.notification_service: Notificação push: pedido 21 criado para usuário 2
+2026-12-05 20:11:41,391 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,392 INFO services.notification_service: Notificação email: pedido 22 criado para usuário 2
+2026-12-05 20:11:41,392 INFO services.notification_service: Notificação sms: pedido 22 criado para usuário 2
+2026-12-05 20:11:41,392 INFO services.notification_service: Notificação push: pedido 22 criado para usuário 2
+2026-12-05 20:11:41,392 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,394 INFO services.notification_service: Notificação email: pedido 23 criado para usuário 2
+2026-12-05 20:11:41,394 INFO services.notification_service: Notificação sms: pedido 23 criado para usuário 2
+2026-12-05 20:11:41,394 INFO services.notification_service: Notificação push: pedido 23 criado para usuário 2
+2026-12-05 20:11:41,394 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,395 INFO services.notification_service: Notificação email: pedido 24 criado para usuário 2
+2026-12-05 20:11:41,395 INFO services.notification_service: Notificação sms: pedido 24 criado para usuário 2
+2026-12-05 20:11:41,395 INFO services.notification_service: Notificação push: pedido 24 criado para usuário 2
+2026-12-05 20:11:41,395 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[35m[1mPOST /pedidos HTTP/1.1[0m" 201 -
+2026-12-05 20:11:41,407 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,408 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,408 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,412 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,413 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,414 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,432 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,433 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,433 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,437 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "[31m[1mPOST /pedidos HTTP/1.1[0m" 400 -
+2026-12-05 20:11:41,438 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "GET /produtos/8 HTTP/1.1" 200 -
+2026-12-05 20:11:41,439 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:11:41] "GET /relatorios/vendas HTTP/1.1" 200 -
+2026-12-05 20:12:12,964 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:12] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:12:12,964 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:12] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:12:12,965 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:12] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:12:12,965 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:12] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:12:12,965 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:12] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:12:12,966 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:12] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:12:12,966 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:12] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:12:12,966 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:12] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:12:12,967 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:12] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:12:12,967 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:12] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:12:13,015 INFO controllers.usuario_controller: Login bem-sucedido: id 1
+2026-12-05 20:12:13,015 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:13] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:12:13,064 INFO controllers.usuario_controller: Login bem-sucedido: id 2
+2026-12-05 20:12:13,064 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:13] "POST /login HTTP/1.1" 200 -
+2026-12-05 20:12:13,067 WARNING controllers.sistema_controller: Banco de dados resetado
+2026-12-05 20:12:13,068 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:13] "POST /admin/reset-db HTTP/1.1" 200 -
+2026-12-05 20:12:13,068 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:13] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:12:13,069 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:13] "[31m[1mPOST /pedidos HTTP/1.1[0m" 401 -
+2026-12-05 20:12:13,116 INFO controllers.usuario_controller: Usuário criado: id 12
+2026-12-05 20:12:13,116 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:13] "[35m[1mPOST /usuarios HTTP/1.1[0m" 201 -
+2026-12-05 20:12:13,117 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:13] "[31m[1mGET /usuarios HTTP/1.1[0m" 401 -
+2026-12-05 20:12:13,117 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:13] "[31m[1mGET /usuarios/2 HTTP/1.1[0m" 401 -
+2026-12-05 20:12:13,118 INFO werkzeug: 127.0.0.1 - - [05/Dec/2026 20:12:13] "GET /health HTTP/1.1" 200 -
