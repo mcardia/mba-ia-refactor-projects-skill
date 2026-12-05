@@ -1,4 +1,4 @@
-"""Domain exceptions; the central error handler maps them to the JSON envelope {'error': message}."""
+"""Domain exceptions; the centralized handler maps each one to its HTTP status."""
 
 
 class AppError(Exception):
@@ -29,5 +29,5 @@ class ConflictError(AppError):
     status = 409
 
 
-class PersistenceError(AppError):
-    status = 500
+class UnsupportedMediaTypeError(AppError):
+    status = 415

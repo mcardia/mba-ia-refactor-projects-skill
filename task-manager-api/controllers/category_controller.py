@@ -1,50 +1,72 @@
-from flask import jsonify
+"""Category use cases."""
+import logging
 
-from config.constants import DEFAULT_COLOR
+from config.constants import (CATEGORY_DESCRIPTION_MAX_LENGTH, CATEGORY_NAME_MAX_LENGTH,
+                              COLOR_MAX_LENGTH, DEFAULT_COLOR)
 from controllers import validators
 from models.category import Category
 from models.task import Task
-from routes import serializers
-from utils.errors import NotFoundError
+from utils.errors import NotFoundError, ValidationError
+
+logger = logging.getLogger(__name__)
+
+CATEGORY_NOT_FOUND = 'Categoria não encontrada'
 
 
-def _category_or_404(category_id):
+def _get_or_404(category_id):
     category = Category.get_by_id(category_id)
     if category is None:
-        raise NotFoundError('Categoria não encontrada')
+        raise NotFoundError(CATEGORY_NOT_FOUND)
     return category
 
 
+def _name(value):
+    return validators.text(value, max_length=CATEGORY_NAME_MAX_LENGTH,
+                           required_message='Nome é obrigatório',
+                           too_long_message='Nome muito longo', allow_blank=True)
+
+
+def _description(value):
+    return validators.optional_text(value, max_length=CATEGORY_DESCRIPTION_MAX_LENGTH,
+                                    message='Descrição muito longa')
+
+
+def _color(value):
+    return validators.optional_text(value, max_length=COLOR_MAX_LENGTH, message='Cor inválida')
+
+
 def list_categories():
-    task_counts = Task.count_by_category()
-    return jsonify([serializers.category_list_item(category, task_counts.get(category.id, 0))
-                    for category in Category.list_all()]), 200
+    """[(category, task_count)] with one grouped count query."""
+    counts = Task.count_by_category()
+    return [(category, counts.get(category.id, 0)) for category in Category.list_all()]
 
 
 def create_category():
     data = validators.json_body()
-    category = Category.create(
-        name=validators.category_name(data.get('name'), required=True),
-        description=validators.category_description(data.get('description', '')),
-        color=validators.color(data.get('color', DEFAULT_COLOR)),
-    )
-    return jsonify(category.to_dict()), 201
+    if not data.get('name'):
+        raise ValidationError('Nome é obrigatório')
+    category = Category(
+        name=_name(data['name']),
+        description=_description(data.get('description', '')),
+        color=_color(data.get('color', DEFAULT_COLOR)),
+    ).save()
+    logger.info('Category created: id=%s', category.id)
+    return category
 
 
 def update_category(category_id):
-    category = _category_or_404(category_id)
-    data = validators.json_body()
-    fields = {}
+    category = _get_or_404(category_id)
+    data = validators.json_body(allow_empty=True)  # the original answered {} with 200
     if 'name' in data:
-        fields['name'] = validators.category_name(data['name'], required=True)
+        category.name = _name(data['name'])
     if 'description' in data:
-        fields['description'] = validators.category_description(data['description'])
+        category.description = _description(data['description'])
     if 'color' in data:
-        fields['color'] = validators.color(data['color'])
-    category.update(fields)
-    return jsonify(category.to_dict()), 200
+        category.color = _color(data['color'])
+    return category.save()
 
 
 def delete_category(category_id):
-    _category_or_404(category_id).delete_detaching_tasks()
-    return jsonify({'message': 'Categoria deletada'}), 200
+    category = _get_or_404(category_id)
+    category.delete_detaching_tasks()
+    logger.info('Category deleted: id=%s', category_id)

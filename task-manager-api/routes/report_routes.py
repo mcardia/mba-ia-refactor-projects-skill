@@ -1,19 +1,18 @@
-from flask import Blueprint
+from flask import Blueprint, jsonify
 
-from config.constants import ROLE_ADMIN
 from controllers import report_controller
-from middlewares.auth import require_role
+from middlewares.auth import require_admin, require_self_or_admin
 
 report_bp = Blueprint('reports', __name__)
 
 
 @report_bp.route('/reports/summary', methods=['GET'])
-@require_role(ROLE_ADMIN)
+@require_admin
 def summary_report():
-    return report_controller.summary_report()
+    return jsonify(report_controller.summary()), 200
 
 
 @report_bp.route('/reports/user/<int:user_id>', methods=['GET'])
-@require_role(ROLE_ADMIN)
+@require_self_or_admin()
 def user_report(user_id):
-    return report_controller.user_report(user_id)
+    return jsonify(report_controller.user_report(user_id)), 200

@@ -1,9 +1,10 @@
 from config.constants import DEFAULT_COLOR
-from database import commit, db
+from database import PersistenceMixin, commit, db
+from models.task import Task
 from utils.time import utc_now
 
 
-class Category(db.Model):
+class Category(PersistenceMixin, db.Model):
     __tablename__ = 'categories'
 
     id = db.Column(db.Integer, primary_key=True)
@@ -22,33 +23,15 @@ class Category(db.Model):
         }
 
     @classmethod
-    def create(cls, name, description, color):
-        category = cls(name=name, description=description, color=color)
-        db.session.add(category)
-        commit('Erro ao criar categoria')
-        return category
-
-    def update(self, fields):
-        for name, value in fields.items():
-            setattr(self, name, value)
-        commit('Erro ao atualizar')
-        return self
-
-    def delete_detaching_tasks(self):
-        """Delete the category and, in the same transaction, unlink its tasks (no orphan ids)."""
-        for task in list(self.tasks):
-            task.category_id = None
-        db.session.delete(self)
-        commit('Erro ao deletar')
-
-    @classmethod
-    def get_by_id(cls, category_id):
-        return db.session.get(cls, category_id)
-
-    @classmethod
     def list_all(cls):
-        return cls.query.all()
+        return cls.query.order_by(cls.id).all()
 
     @classmethod
     def count_all(cls):
         return cls.query.count()
+
+    def delete_detaching_tasks(self):
+        """Delete the category and clear it from its tasks in one transaction."""
+        Task.detach_category(self.id)
+        db.session.delete(self)
+        commit()
