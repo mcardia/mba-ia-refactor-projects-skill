@@ -1,44 +1,47 @@
-"""Usuario: persistence, row mapping (never exposes the password) and credential check."""
+"""User persistence (table usuarios). The password hash never leaves this module's callers
+through to_dict()."""
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from config.constants import TIPO_USUARIO_PADRAO
-from database.connection import get_db
+from config.constants import TIPO_CLIENTE
+from database.connection import transaction
 
-_CAMPOS = ("id", "nome", "email", "tipo", "criado_em")
-_CAMPOS_LOGIN = ("id", "nome", "email", "tipo")
+CAMPOS_PUBLICOS = ("id", "nome", "email", "tipo", "criado_em")
+CAMPOS_LOGIN = ("id", "nome", "email", "tipo")
 
 
-def usuario_to_dict(row, campos=_CAMPOS):
+def to_dict(row, campos=CAMPOS_PUBLICOS):
     return {campo: row[campo] for campo in campos}
 
 
-def listar():
-    rows = get_db().execute("SELECT * FROM usuarios").fetchall()
-    return [usuario_to_dict(row) for row in rows]
+def listar(conn):
+    return [to_dict(row) for row in conn.execute("SELECT * FROM usuarios")]
 
 
-def buscar_por_id(usuario_id):
-    row = get_db().execute("SELECT * FROM usuarios WHERE id = ?", (usuario_id,)).fetchone()
-    return usuario_to_dict(row) if row else None
+def buscar_registro(conn, usuario_id):
+    """Full row (including the hash) for authentication code only."""
+    return conn.execute("SELECT * FROM usuarios WHERE id = ?", (usuario_id,)).fetchone()
 
 
-def existe(usuario_id):
-    return get_db().execute("SELECT 1 FROM usuarios WHERE id = ?", (usuario_id,)).fetchone() is not None
+def buscar_por_id(conn, usuario_id):
+    row = buscar_registro(conn, usuario_id)
+    return to_dict(row) if row else None
 
 
-def autenticar(email, senha):
-    rows = get_db().execute("SELECT * FROM usuarios WHERE email = ?", (email,)).fetchall()
-    for row in rows:
+def existe(conn, usuario_id):
+    return conn.execute("SELECT 1 FROM usuarios WHERE id = ?", (usuario_id,)).fetchone() is not None
+
+
+def autenticar(conn, email, senha):
+    """Returns the matching row, or None. Hash comparison is constant time."""
+    for row in conn.execute("SELECT * FROM usuarios WHERE email = ?", (email,)):
         if row["senha"] and check_password_hash(row["senha"], senha):
-            return usuario_to_dict(row, _CAMPOS_LOGIN)
+            return row
     return None
 
 
-def criar(nome, email, senha, tipo=TIPO_USUARIO_PADRAO):
-    conn = get_db()
-    with conn:
+def criar(conn, nome, email, senha, tipo=TIPO_CLIENTE):
+    with transaction(conn):
         cursor = conn.execute(
             "INSERT INTO usuarios (nome, email, senha, tipo) VALUES (?, ?, ?, ?)",
-            (nome, email, generate_password_hash(senha), tipo),
-        )
+            (nome, email, generate_password_hash(senha), tipo))
     return cursor.lastrowid

@@ -1,4 +1,4 @@
-"""Domain exceptions. Every layer may raise them; the error handler maps them to HTTP."""
+"""Domain exceptions; the error handler maps each one to its HTTP status."""
 
 
 class AppError(Exception):

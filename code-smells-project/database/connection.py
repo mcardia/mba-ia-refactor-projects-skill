@@ -1,16 +1,15 @@
-"""SQLite access: one connection per request, schema creation, seed and password migration."""
+"""SQLite access: one connection per request, explicit transactions, schema, seed."""
 import logging
 import sqlite3
-from pathlib import Path
+from contextlib import contextmanager
 
 from flask import current_app, g
 from werkzeug.security import generate_password_hash
 
 logger = logging.getLogger(__name__)
 
-_SCHEMA = (
-    """
-    CREATE TABLE IF NOT EXISTS produtos (
+SCHEMA = [
+    """CREATE TABLE IF NOT EXISTS produtos (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         nome TEXT,
         descricao TEXT,
@@ -19,39 +18,32 @@ _SCHEMA = (
         categoria TEXT,
         ativo INTEGER DEFAULT 1,
         criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    )
-    """,
-    """
-    CREATE TABLE IF NOT EXISTS usuarios (
+    )""",
+    """CREATE TABLE IF NOT EXISTS usuarios (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         nome TEXT,
         email TEXT,
         senha TEXT,
         tipo TEXT DEFAULT 'cliente',
         criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    )
-    """,
-    """
-    CREATE TABLE IF NOT EXISTS pedidos (
+    )""",
+    """CREATE TABLE IF NOT EXISTS pedidos (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         usuario_id INTEGER,
         status TEXT DEFAULT 'pendente',
         total REAL,
         criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    )
-    """,
-    """
-    CREATE TABLE IF NOT EXISTS itens_pedido (
+    )""",
+    """CREATE TABLE IF NOT EXISTS itens_pedido (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         pedido_id INTEGER,
         produto_id INTEGER,
         quantidade INTEGER,
         preco_unitario REAL
-    )
-    """,
-)
+    )""",
+]
 
-_SEED_PRODUTOS = (
+PRODUTOS_INICIAIS = [
     ("Notebook Gamer", "Notebook potente para jogos", 5999.99, 10, "informatica"),
     ("Mouse Wireless", "Mouse sem fio ergonômico", 89.90, 50, "informatica"),
     ("Teclado Mecânico", "Teclado mecânico RGB", 299.90, 30, "informatica"),
@@ -62,41 +54,29 @@ _SEED_PRODUTOS = (
     ("Hub USB", "Hub USB 3.0 7 portas", 79.90, 40, "informatica"),
     ("SSD 1TB", "SSD NVMe 1TB", 449.90, 35, "informatica"),
     ("Camiseta Dev", "Camiseta estampa código", 59.90, 100, "vestuario"),
-)
+]
 
-# Development credentials (documented in the README); stored hashed.
-_SEED_USUARIOS = (
-    ("Admin", "admin@loja.com", "admin123", "admin"),
+# Demo accounts (documented in the README); stored hashed, never in plaintext.
+# The admin password comes from configuration (SEED_ADMIN_PASSWORD).
+CLIENTES_INICIAIS = [
     ("João Silva", "joao@email.com", "123456", "cliente"),
     ("Maria Santos", "maria@email.com", "senha123", "cliente"),
-)
+]
 
-_HASH_PREFIXES = ("scrypt:", "pbkdf2:")
-
-
-def is_password_hash(value):
-    return isinstance(value, str) and value.startswith(_HASH_PREFIXES)
+HASH_PREFIXES = ("scrypt:", "pbkdf2:")
 
 
-def connect(path, read_only=False):
-    if read_only:
-        conn = sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)
-    else:
-        conn = sqlite3.connect(path)
+def open_connection(path):
+    # isolation_level=None: no implicit transactions; writes use transaction() explicitly.
+    conn = sqlite3.connect(path, isolation_level=None)
     conn.row_factory = sqlite3.Row
     return conn
 
 
 def get_db():
-    """Connection bound to the current request (application context)."""
     if "db" not in g:
-        g.db = connect(current_app.config["DATABASE_PATH"])
+        g.db = open_connection(current_app.config["DATABASE_PATH"])
     return g.db
-
-
-def get_readonly_db():
-    """New read-only connection; the caller must close it."""
-    return connect(current_app.config["DATABASE_PATH"], read_only=True)
 
 
 def close_db(_exc=None):
@@ -105,33 +85,42 @@ def close_db(_exc=None):
         conn.close()
 
 
-def init_db(path):
-    """Create tables, seed an empty database and hash any legacy plaintext password."""
-    conn = connect(path)
+@contextmanager
+def transaction(conn):
+    """BEGIN IMMEDIATE ... COMMIT, rolled back on any exception."""
+    conn.execute("BEGIN IMMEDIATE")
     try:
-        with conn:
-            for statement in _SCHEMA:
+        yield conn
+    except BaseException:
+        conn.execute("ROLLBACK")
+        raise
+    conn.execute("COMMIT")
+
+
+def init_db(app):
+    """Create the schema, seed an empty database and hash any legacy plaintext password."""
+    conn = open_connection(app.config["DATABASE_PATH"])
+    try:
+        with transaction(conn):
+            for statement in SCHEMA:
                 conn.execute(statement)
             if conn.execute("SELECT COUNT(*) FROM produtos").fetchone()[0] == 0:
                 conn.executemany(
-                    "INSERT INTO produtos (nome, descricao, preco, estoque, categoria) VALUES (?, ?, ?, ?, ?)",
-                    _SEED_PRODUTOS,
-                )
+                    "INSERT INTO produtos (nome, descricao, preco, estoque, categoria) "
+                    "VALUES (?, ?, ?, ?, ?)", PRODUTOS_INICIAIS)
+                usuarios = [("Admin", "admin@loja.com", app.config["SEED_ADMIN_PASSWORD"], "admin")]
                 conn.executemany(
                     "INSERT INTO usuarios (nome, email, senha, tipo) VALUES (?, ?, ?, ?)",
                     [(nome, email, generate_password_hash(senha), tipo)
-                     for nome, email, senha, tipo in _SEED_USUARIOS],
-                )
-                logger.info("Banco de dados inicializado com dados de exemplo")
-            _hash_legacy_passwords(conn)
+                     for nome, email, senha, tipo in usuarios + CLIENTES_INICIAIS])
+            legacy = [row for row in conn.execute("SELECT id, senha FROM usuarios")
+                      if row["senha"] is not None
+                      and not str(row["senha"]).startswith(HASH_PREFIXES)]
+            for row in legacy:
+                conn.execute("UPDATE usuarios SET senha = ? WHERE id = ?",
+                             (generate_password_hash(str(row["senha"])), row["id"]))
+            if legacy:
+                logger.info("Hashed %d legacy plaintext password(s)", len(legacy))
     finally:
         conn.close()
-
-
-def _hash_legacy_passwords(conn):
-    rows = conn.execute("SELECT id, senha FROM usuarios WHERE senha IS NOT NULL").fetchall()
-    legacy = [(generate_password_hash(row["senha"]), row["id"])
-              for row in rows if not is_password_hash(row["senha"])]
-    if legacy:
-        conn.executemany("UPDATE usuarios SET senha = ? WHERE id = ?", legacy)
-        logger.info("%d senha(s) em texto puro convertida(s) para hash", len(legacy))
+    app.teardown_appcontext(close_db)
